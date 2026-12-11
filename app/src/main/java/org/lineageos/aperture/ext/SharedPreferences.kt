@@ -25,6 +25,7 @@ import org.lineageos.aperture.models.HardwareKey
 import org.lineageos.aperture.models.HotPixelMode
 import org.lineageos.aperture.models.NoiseReductionMode
 import org.lineageos.aperture.models.ShadingMode
+import org.lineageos.aperture.models.StorageLocation
 import org.lineageos.aperture.models.TimerMode
 import org.lineageos.aperture.models.VideoDynamicRange
 import org.lineageos.aperture.models.VideoMirrorMode
@@ -308,6 +309,26 @@ internal var SharedPreferences.saveLocation: Boolean?
     get() = getBoolean(SAVE_LOCATION)
     set(value) = edit {
         putBoolean(SAVE_LOCATION, value)
+    }
+
+// Storage location
+private const val STORAGE_LOCATION_KEY = "storage_location"
+private const val STORAGE_LOCATION_DEFAULT = "internal"
+
+internal var SharedPreferences.storageLocation: StorageLocation
+    get() = when (getString(STORAGE_LOCATION_KEY, STORAGE_LOCATION_DEFAULT)) {
+        "internal" -> StorageLocation.INTERNAL
+        "sd_card" -> StorageLocation.SD_CARD
+        // Default to internal
+        else -> StorageLocation.INTERNAL
+    }
+    set(value) = edit {
+        putString(
+            STORAGE_LOCATION_KEY, when (value) {
+                StorageLocation.INTERNAL -> "internal"
+                StorageLocation.SD_CARD -> "sd_card"
+            }
+        )
     }
 
 // Shutter sound

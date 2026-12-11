@@ -23,6 +23,16 @@
             app:summary="@string/save_location_summary"
             app:title="@string/save_location_title" />
 
+        <ListPreference
+            app:defaultValue="internal"
+            app:entries="@array/storage_location_entries"
+            app:entryValues="@array/storage_location_values"
+            app:iconSpaceReserved="false"
+            app:isPreferenceVisible="false"
+            app:key="storage_location"
+            app:title="@string/storage_location_title"
+            app:useSimpleSummaryProvider="true" />
+
         <SwitchPreference
             app:defaultValue="true"
             app:iconSpaceReserved="false"

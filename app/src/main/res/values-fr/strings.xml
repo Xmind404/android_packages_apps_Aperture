@@ -75,6 +75,9 @@
     <string name="bright_screen_title">Luminosité maximale</string>
     <string name="bright_screen_summary" formatted="false">Verrouille la luminosité à 100%</string>
     <string name="save_location_title">Enregistrer les données de localisation</string>
+    <string name="storage_location_title">Emplacement de stockage</string>
+    <string name="storage_location_internal">Stockage interne</string>
+    <string name="storage_location_sd_card">Carte SD</string>
     <string name="save_location_summary">Inclure la localisation GPS dans les métadonnées</string>
     <string name="save_location_toast">Autorisations de localisation non accordées par l\'utilisateur.</string>
     <string name="shutter_sound_title">Son de l\'obturateur</string>

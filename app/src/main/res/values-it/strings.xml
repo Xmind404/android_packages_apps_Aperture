@@ -75,6 +75,9 @@
     <string name="bright_screen_title">Schermo luminoso</string>
     <string name="bright_screen_summary" formatted="false">Fissa la luminosità al 100%</string>
     <string name="save_location_title">Salva dati della posizione</string>
+    <string name="storage_location_title">Posizione di archiviazione</string>
+    <string name="storage_location_internal">Memoria interna</string>
+    <string name="storage_location_sd_card">Scheda SD</string>
     <string name="save_location_summary">Includi la posizione GPS nei metadati</string>
     <string name="save_location_toast">Accesso sulla posizione negato dall\'utente.</string>
     <string name="shutter_sound_title">Suono otturatore</string>

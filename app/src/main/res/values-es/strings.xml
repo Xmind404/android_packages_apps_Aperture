@@ -75,6 +75,9 @@
     <string name="bright_screen_title">Pantalla brillante</string>
     <string name="bright_screen_summary" formatted="false">Bloquea el brillo al 100%</string>
     <string name="save_location_title">Guardar ubicación</string>
+    <string name="storage_location_title">Ubicación de almacenamiento</string>
+    <string name="storage_location_internal">Almacenamiento interno</string>
+    <string name="storage_location_sd_card">Tarjeta SD</string>
     <string name="save_location_summary">Incluir la ubicación GPS en los metadatos</string>
     <string name="save_location_toast">Permisos de ubicación no otorgados por el usuario.</string>
     <string name="shutter_sound_title">Sonido del obturador</string>

@@ -38,6 +38,7 @@ import org.lineageos.aperture.ext.stringToGestureAction
 import org.lineageos.aperture.models.HardwareKey
 import org.lineageos.aperture.utils.CameraSoundsUtils
 import org.lineageos.aperture.utils.PermissionsUtils
+import org.lineageos.aperture.utils.StorageUtils
 import kotlin.reflect.safeCast
 
 class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
@@ -152,6 +153,9 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
         }
         private val saveLocation by lazy { findPreference<SwitchPreference>("save_location") }
         private val shutterSound by lazy { findPreference<SwitchPreference>("shutter_sound") }
+        private val storageLocation by lazy {
+            findPreference<ListPreference>("storage_location")
+        }
 
         private val permissionsUtils by lazy { PermissionsUtils(requireContext()) }
 
@@ -201,6 +205,15 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
             // Photo capture mode
             photoCaptureMode.onPreferenceChangeListener = photoCaptureModePreferenceChangeListener
             enableZsl.isEnabled = photoCaptureMode.value == "minimize_latency"
+        }
+
+        override fun onResume() {
+            super.onResume()
+
+            // Only offer a choice when there's an SD card to choose, it can be inserted or
+            // removed while the settings are in the background
+            storageLocation?.isVisible =
+                StorageUtils.getRemovableVolumeName(requireContext()) != null
         }
     }
 

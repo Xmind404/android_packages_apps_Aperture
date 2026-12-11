@@ -75,6 +75,9 @@
     <string name="bright_screen_title">Jasny ekran</string>
     <string name="bright_screen_summary" formatted="false">Ustawia maksymalną jasność ekranu</string>
     <string name="save_location_title">Zapisz dane lokalizacji</string>
+    <string name="storage_location_title">Miejsce przechowywania</string>
+    <string name="storage_location_internal">Pamięć wewnętrzna</string>
+    <string name="storage_location_sd_card">Karta SD</string>
     <string name="save_location_summary">Uwzględnia pozycję GPS w metadanych</string>
     <string name="save_location_toast">Uprawnienia lokalizacji nie zostały przyznane przez użytkownika.</string>
     <string name="shutter_sound_title">Dźwięk migawki</string>

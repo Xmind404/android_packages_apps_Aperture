@@ -143,6 +143,7 @@ import org.lineageos.aperture.ext.shadingMode
 import org.lineageos.aperture.ext.slide
 import org.lineageos.aperture.ext.slideDown
 import org.lineageos.aperture.ext.smoothRotate
+import org.lineageos.aperture.ext.storageLocation
 import org.lineageos.aperture.ext.timerMode
 import org.lineageos.aperture.ext.transform
 import org.lineageos.aperture.ext.updateBarsVisibility
@@ -1343,6 +1344,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     isReversedHorizontal = sharedPreferences.photoFfcMirror
                 }
             },
+            StorageUtils.getOutputVolumeName(this, sharedPreferences.storageLocation),
             photoOutputStream
         )
 
@@ -1410,7 +1412,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         // Create output options object which contains file + metadata
         val outputOptions = StorageUtils.getVideoMediaStoreOutputOptions(
             contentResolver,
-            location.takeUnless { singleCaptureMode }
+            location.takeUnless { singleCaptureMode },
+            StorageUtils.getOutputVolumeName(this, sharedPreferences.storageLocation),
         )
 
         // Play shutter sound

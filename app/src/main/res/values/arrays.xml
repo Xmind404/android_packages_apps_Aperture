@@ -4,6 +4,17 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- Storage location -->
+    <string-array name="storage_location_entries" translatable="false">
+        <item>@string/storage_location_internal</item>
+        <item>@string/storage_location_sd_card</item>
+    </string-array>
+
+    <string-array name="storage_location_values" translatable="false">
+        <item>internal</item>
+        <item>sd_card</item>
+    </string-array>
+
     <!-- Generic gesture actions, w/ default, w/ two-way -->
     <string-array name="gesture_actions_entries" translatable="false">
         <item>@string/gesture_action_shutter</item>

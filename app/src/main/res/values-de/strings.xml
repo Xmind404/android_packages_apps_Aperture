@@ -75,6 +75,9 @@
     <string name="bright_screen_title">Max. Bildschirmhelligkeit</string>
     <string name="bright_screen_summary" formatted="false">Helligkeit auf 100% festlegen</string>
     <string name="save_location_title">Standortdaten speichern</string>
+    <string name="storage_location_title">Speicherort</string>
+    <string name="storage_location_internal">Interner Speicher</string>
+    <string name="storage_location_sd_card">SD-Karte</string>
     <string name="save_location_summary">GPS-Standort in Metadaten speichern</string>
     <string name="save_location_toast">Standortberechtigung vom Nutzer nicht erteilt.</string>
     <string name="shutter_sound_title">Auslöser-Ton</string>
