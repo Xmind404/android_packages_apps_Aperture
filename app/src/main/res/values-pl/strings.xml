@@ -86,6 +86,7 @@
     <string name="camera_button_action_title">Funkcja przycisku aparatu</string>
     <string name="focus_button_action_title">Funkcja przycisku ostrości</string>
     <string name="mute_button_action_title">Funkcja przycisku wyciszania</string>
+    <string name="space_bar_action_title">Funkcja spacji</string>
     <string name="volume_buttons_title">Przyciski głośności</string>
     <string name="volume_buttons_action_title">Funkcja przycisków głośności</string>
     <string name="volume_buttons_invert_title">Odwróć przyciski głośności</string>

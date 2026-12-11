@@ -76,6 +76,14 @@ enum class HardwareKey(
         R.string.zoom_buttons_title,
         R.string.zoom_buttons_invert_title,
         R.string.zoom_buttons_invert_summary,
+    ),
+    SPACE(
+        KeyEvent.KEYCODE_SPACE,
+        null,
+        "space_bar",
+        false,
+        GestureAction.SHUTTER,
+        R.string.space_bar_action_title,
     );
 
     val isTwoWayKey = secondKeycode != null

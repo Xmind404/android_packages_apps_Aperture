@@ -292,6 +292,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
     private var zoomGestureMutex = Mutex()
 
+    // Horizontal scroll zoom
+    private var scrollZoomTarget: Float? = null
+    private var scrollZoomLastEventTime = 0L
+
     private val supportedFlashModes: Set<FlashMode>
         get() = cameraMode.supportedFlashModes.intersect(camera.supportedFlashModes)
 
@@ -1239,6 +1243,38 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     override fun onKeyUp(keyCode: Int, event: KeyEvent?) = when (capturePreviewLayout.isVisible) {
         true -> super.onKeyUp(keyCode, event)
         false -> handleHardwareKeyUp(keyCode, event) ?: super.onKeyUp(keyCode, event)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // Focused views treat the space bar as a confirm key and would click themselves,
+        // handle it here first so it always acts as configured
+        if (event.keyCode == KeyEvent.KEYCODE_SPACE && !capturePreviewLayout.isVisible) {
+            when (event.action) {
+                KeyEvent.ACTION_DOWN -> handleHardwareKeyDown(event.keyCode, event)
+                KeyEvent.ACTION_UP -> handleHardwareKeyUp(event.keyCode, event)
+                else -> null
+            }?.let { return it }
+        }
+
+        return super.dispatchKeyEvent(event)
+    }
+
+    override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_SCROLL && !capturePreviewLayout.isVisible) {
+            val hScroll = ev.getAxisValue(MotionEvent.AXIS_HSCROLL)
+            if (hScroll != 0f) {
+                // The KEY2 keyboard touchpad reports a swipe to the right as negative
+                // horizontal scroll (content follows the finger), so negative zooms in.
+                scrollZoom(-hScroll, ev.eventTime)
+
+                // Only consume the event if there's nothing else to handle
+                if (ev.getAxisValue(MotionEvent.AXIS_VSCROLL) == 0f) {
+                    return true
+                }
+            }
+        }
+
+        return super.dispatchGenericMotionEvent(ev)
     }
 
     /**
@@ -2471,6 +2507,34 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     }
 
     /**
+     * Step the linear zoom by [steps] scroll units, used for horizontal scroll events
+     * (e.g. the BlackBerry KEY2 keyboard touchpad). Ignored while an animated zoom runs.
+     */
+    private fun scrollZoom(steps: Float, eventTime: Long) {
+        if (zoomGestureMutex.isLocked) {
+            return
+        }
+
+        val zoomState = cameraController.zoomState.value ?: return
+        if (zoomState.minZoomRatio == zoomState.maxZoomRatio) {
+            return
+        }
+
+        // Zoom state updates asynchronously, accumulate on top of the last requested
+        // value while the user is still scrolling so that no step is lost
+        val base = scrollZoomTarget?.takeIf {
+            eventTime - scrollZoomLastEventTime < SCROLL_ZOOM_BURST_TIMEOUT_MS
+        } ?: zoomState.linearZoom
+
+        val target = (base + steps * SCROLL_ZOOM_STEP).coerceIn(0f, 1f)
+
+        scrollZoomTarget = target
+        scrollZoomLastEventTime = eventTime
+
+        cameraController.setLinearZoom(target)
+    }
+
+    /**
      * Method called when a new media have been successfully captured and saved.
      * Keep track of media items captured while in a secure lockscreen state so that they
      * can be passed to the gallery for viewing without unlocking the device. However, if the
@@ -2626,6 +2690,13 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
     companion object {
         private const val LOG_TAG = "Aperture"
+
+        /**
+         * Linear zoom change per horizontal scroll unit. A full-width swipe on the KEY2
+         * keyboard touchpad is ~12.6 units, which covers roughly the whole zoom range.
+         */
+        private const val SCROLL_ZOOM_STEP = 0.08f
+        private const val SCROLL_ZOOM_BURST_TIMEOUT_MS = 250L
 
         private const val MSG_HIDE_ZOOM_SLIDER = 0
         private const val MSG_HIDE_FOCUS_RING = 1

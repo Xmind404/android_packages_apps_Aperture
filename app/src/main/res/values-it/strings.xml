@@ -86,6 +86,7 @@
     <string name="camera_button_action_title">Azione del tasto fotocamera</string>
     <string name="focus_button_action_title">Azione del tasto di messa a fuoco</string>
     <string name="mute_button_action_title">Azione del tasto silenziatore</string>
+    <string name="space_bar_action_title">Azione della barra spaziatrice</string>
     <string name="volume_buttons_title">Tasti volume</string>
     <string name="volume_buttons_action_title">Azione pulsanti volume</string>
     <string name="volume_buttons_invert_title">Inverti i tasti volume</string>

@@ -8,6 +8,7 @@ package org.lineageos.aperture
 import android.hardware.input.InputManager
 import android.os.Bundle
 import android.util.Log
+import android.view.InputDevice
 import android.view.KeyCharacterMap
 import android.view.LayoutInflater
 import android.view.MenuItem
@@ -329,13 +330,23 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
             var singleKeysPresent = false
 
             for (hardwareKey in HardwareKey.entries) {
-                val present = KeyCharacterMap.deviceHasKeys(
-                    mutableListOf(hardwareKey.firstKeycode).apply {
-                        hardwareKey.secondKeycode?.let {
-                            add(it)
-                        }
-                    }.toIntArray()
-                ).all { it }
+                val keyCodes = mutableListOf(hardwareKey.firstKeycode).apply {
+                    hardwareKey.secondKeycode?.let {
+                        add(it)
+                    }
+                }.toIntArray()
+
+                val present = when (hardwareKey) {
+                    // The virtual keyboard reports every key, including space, so only
+                    // physical keyboards count here
+                    HardwareKey.SPACE -> InputDevice.getDeviceIds().any { deviceId ->
+                        InputDevice.getDevice(deviceId)?.takeIf {
+                            !it.isVirtual && it.supportsSource(InputDevice.SOURCE_KEYBOARD)
+                        }?.hasKeys(*keyCodes)?.all { it } == true
+                    }
+
+                    else -> KeyCharacterMap.deviceHasKeys(keyCodes).all { it }
+                }
 
                 if (hardwareKey.isTwoWayKey) {
                     val keyCategory = findPreference<PreferenceCategory>(

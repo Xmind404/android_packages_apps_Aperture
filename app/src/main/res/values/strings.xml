@@ -121,6 +121,7 @@
     <string name="camera_button_action_title">Camera button action</string>
     <string name="focus_button_action_title">Focus button action</string>
     <string name="mute_button_action_title">Mute button action</string>
+    <string name="space_bar_action_title">Space bar action</string>
     <string name="volume_buttons_title">Volume buttons</string>
     <string name="volume_buttons_action_title">Volume buttons action</string>
     <string name="volume_buttons_invert_title">Invert volume buttons</string>
