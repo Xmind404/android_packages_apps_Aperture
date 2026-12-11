@@ -77,6 +77,7 @@ private const val LAST_CAMERA_MODE_DEFAULT = "photo"
 internal var SharedPreferences.lastCameraMode: CameraMode
     get() = when (getString(LAST_CAMERA_MODE_KEY, LAST_CAMERA_MODE_DEFAULT)) {
         "qr" -> CameraMode.QR
+        "pro" -> CameraMode.PRO
         "photo" -> CameraMode.PHOTO
         "video" -> CameraMode.VIDEO
         // Default to photo
@@ -86,6 +87,7 @@ internal var SharedPreferences.lastCameraMode: CameraMode
         putString(
             LAST_CAMERA_MODE_KEY, when (value) {
                 CameraMode.QR -> "qr"
+                CameraMode.PRO -> "pro"
                 CameraMode.PHOTO -> "photo"
                 CameraMode.VIDEO -> "video"
             }

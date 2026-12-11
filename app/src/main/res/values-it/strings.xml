@@ -182,4 +182,17 @@
     <string name="video_mirror_mode_off">Disattivata</string>
     <string name="video_mirror_mode_on">Attiva</string>
     <string name="video_mirror_mode_on_ffc_only">Solo fotocamera frontale</string>
+
+    <!-- PRO mode -->
+    <string name="pro_setting_ev">Compensazione dell\'esposizione</string>
+    <string name="pro_setting_shutter_speed">Tempo di scatto</string>
+    <string name="pro_setting_focus">Messa a fuoco</string>
+    <string name="pro_setting_white_balance">Bilanciamento del bianco</string>
+    <string name="white_balance_incandescent">Incandescenza</string>
+    <string name="white_balance_fluorescent">Fluorescente</string>
+    <string name="white_balance_warm_fluorescent">Fluorescente calda</string>
+    <string name="white_balance_daylight">Luce diurna</string>
+    <string name="white_balance_cloudy_daylight">Nuvoloso</string>
+    <string name="white_balance_twilight">Crepuscolo</string>
+    <string name="white_balance_shade">Ombra</string>
 </resources>

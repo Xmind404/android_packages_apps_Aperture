@@ -182,4 +182,17 @@
     <string name="video_mirror_mode_off">Wyłączono</string>
     <string name="video_mirror_mode_on">Włączono</string>
     <string name="video_mirror_mode_on_ffc_only">Tylko przedni aparat</string>
+
+    <!-- PRO mode -->
+    <string name="pro_setting_ev">Kompensacja ekspozycji</string>
+    <string name="pro_setting_shutter_speed">Czas naświetlania</string>
+    <string name="pro_setting_focus">Ostrość</string>
+    <string name="pro_setting_white_balance">Balans bieli</string>
+    <string name="white_balance_incandescent">Żarówka</string>
+    <string name="white_balance_fluorescent">Świetlówka</string>
+    <string name="white_balance_warm_fluorescent">Ciepła świetlówka</string>
+    <string name="white_balance_daylight">Światło dzienne</string>
+    <string name="white_balance_cloudy_daylight">Pochmurno</string>
+    <string name="white_balance_twilight">Zmierzch</string>
+    <string name="white_balance_shade">Cień</string>
 </resources>

@@ -182,4 +182,17 @@
     <string name="video_mirror_mode_off">Aus</string>
     <string name="video_mirror_mode_on">An</string>
     <string name="video_mirror_mode_on_ffc_only">Nur Frontkamera</string>
+
+    <!-- PRO mode -->
+    <string name="pro_setting_ev">Belichtungskorrektur</string>
+    <string name="pro_setting_shutter_speed">Verschlusszeit</string>
+    <string name="pro_setting_focus">Fokus</string>
+    <string name="pro_setting_white_balance">Weißabgleich</string>
+    <string name="white_balance_incandescent">Glühlampe</string>
+    <string name="white_balance_fluorescent">Leuchtstofflampe</string>
+    <string name="white_balance_warm_fluorescent">Warmes Leuchtstofflicht</string>
+    <string name="white_balance_daylight">Tageslicht</string>
+    <string name="white_balance_cloudy_daylight">Bewölkt</string>
+    <string name="white_balance_twilight">Dämmerung</string>
+    <string name="white_balance_shade">Schatten</string>
 </resources>

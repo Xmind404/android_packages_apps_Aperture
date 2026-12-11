@@ -137,6 +137,7 @@ import org.lineageos.aperture.ext.setFrameRate
 import org.lineageos.aperture.ext.setHotPixelMode
 import org.lineageos.aperture.ext.setNoiseReductionMode
 import org.lineageos.aperture.ext.setPadding
+import org.lineageos.aperture.ext.setProParameters
 import org.lineageos.aperture.ext.setShadingMode
 import org.lineageos.aperture.ext.setVideoStabilizationMode
 import org.lineageos.aperture.ext.shadingMode
@@ -186,6 +187,7 @@ import org.lineageos.aperture.ui.LensSelectorLayout
 import org.lineageos.aperture.ui.LevelerView
 import org.lineageos.aperture.ui.LocationPermissionsDialog
 import org.lineageos.aperture.ui.PreviewBlurView
+import org.lineageos.aperture.ui.ProControlsLayout
 import org.lineageos.aperture.ui.VerticalSlider
 import org.lineageos.aperture.utils.BroadcastUtils
 import org.lineageos.aperture.utils.CameraSoundsUtils
@@ -246,6 +248,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     private val viewFinder by lazy { findViewById<PreviewView>(R.id.viewFinder) }
     private val viewFinderFocus by lazy { findViewById<ImageView>(R.id.viewFinderFocus) }
     private val zoomLevel by lazy { findViewById<HorizontalSlider>(R.id.zoomLevel) }
+    private val proControlsLayout by lazy { findViewById<ProControlsLayout>(R.id.proControlsLayout) }
 
     // System services
     private val keyguardManager by lazy { getSystemService(KeyguardManager::class.java) }
@@ -724,6 +727,11 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         proButton.setOnClickListener {
             secondaryTopBarLayout.slide()
         }
+
+        // Set PRO mode manual controls callback
+        proControlsLayout.onParametersChanged = {
+            applyProParameters()
+        }
         flashButton.setOnClickListener { cycleFlashMode(false) }
         flashButton.setOnLongClickListener { cycleFlashMode(true) }
 
@@ -775,6 +783,12 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             return@setOnTouchListener gestureDetector.onTouchEvent(event)
         }
         viewFinder.setOnClickListener {
+            // PRO mode has its own exposure compensation control, keep its value
+            if (cameraMode == CameraMode.PRO) {
+                secondaryTopBarLayout.slideDown()
+                return@setOnClickListener
+            }
+
             // Reset exposure level to 0 EV
             cameraController.cameraControl?.setExposureCompensationIndex(0)
             exposureLevel.progress = 0.5f
@@ -863,6 +877,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         // Initialize shutter drawable
         when (cameraMode) {
+            CameraMode.PRO,
             CameraMode.PHOTO -> startShutterAnimation(ShutterAnimation.InitPhoto)
             CameraMode.VIDEO -> startShutterAnimation(ShutterAnimation.InitVideo)
             else -> {}
@@ -871,6 +886,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         shutterButton.setOnClickListener {
             // Shutter animation
             when (cameraMode) {
+                CameraMode.PRO,
                 CameraMode.PHOTO -> startShutterAnimation(ShutterAnimation.PhotoCapture)
                 CameraMode.VIDEO -> {
                     if (countDownView.cancelCountDown()) {
@@ -887,6 +903,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
             startTimerAndRun {
                 when (cameraMode) {
+                    CameraMode.PRO,
                     CameraMode.PHOTO -> takePhoto()
                     CameraMode.VIDEO -> captureVideo()
                     else -> {}
@@ -949,6 +966,9 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             micButton.isVisible = cameraMode == CameraMode.VIDEO
 
             updateSecondaryTopBarButtons()
+
+            // Update PRO mode manual controls
+            proControlsLayout.isVisible = cameraMode == CameraMode.PRO
 
             // Update secondary bottom bar buttons
             secondaryBottomBarLayout.isInvisible = cameraMode == CameraMode.QR
@@ -1266,7 +1286,12 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             if (hScroll != 0f) {
                 // The KEY2 keyboard touchpad reports a swipe to the right as negative
                 // horizontal scroll (content follows the finger), so negative zooms in.
-                scrollZoom(-hScroll, ev.eventTime)
+                // In PRO mode it adjusts the selected manual setting instead, if any.
+                val adjustedProSetting = cameraMode == CameraMode.PRO &&
+                        proControlsLayout.adjustSelectedSetting(-hScroll)
+                if (!adjustedProSetting) {
+                    scrollZoom(-hScroll, ev.eventTime)
+                }
 
                 // Only consume the event if there's nothing else to handle
                 if (ev.getAxisValue(MotionEvent.AXIS_VSCROLL) == 0f) {
@@ -1529,6 +1554,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 CameraController.IMAGE_ANALYSIS
             }
 
+            CameraMode.PRO,
             CameraMode.PHOTO -> {
                 cameraController.imageCaptureResolutionSelector = ResolutionSelector.Builder()
                     .setAspectRatioStrategy(
@@ -1580,9 +1606,15 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             }
         }
 
+        // ZSL reprocesses frames captured before the shutter is pressed, which may predate a
+        // manual setting change, so PRO mode doesn't use it
         photoCaptureMode = sharedPreferences.photoCaptureMode.takeIf {
-            it != ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG || camera.supportsZsl
+            it != ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
+                    (camera.supportsZsl && cameraMode != CameraMode.PRO)
         } ?: ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
+
+        // Update the manual controls for this camera
+        proControlsLayout.setCamera(camera)
 
         // Only photo mode supports vendor extensions for now
         val cameraSelector = if (
@@ -1679,117 +1711,13 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         lifecycleScope.launch {
             cameraController.initializationFuture.await()
 
-            val camera2CameraControl = cameraController.camera2CameraControl ?: run {
+            if (cameraController.camera2CameraControl == null) {
                 Log.wtf(LOG_TAG, "Camera2CameraControl not available even with camera ready?")
                 return@launch
             }
 
-            // Set Camera2 CaptureRequest options
-            camera2CameraControl.captureRequestOptions = CaptureRequestOptions.Builder()
-                .setFrameRate(
-                    if (cameraMode == CameraMode.VIDEO) {
-                        videoFrameRate
-                    } else {
-                        null
-                    }
-                )
-                .setVideoStabilizationMode(
-                    if (cameraMode == CameraMode.VIDEO &&
-                        sharedPreferences.videoStabilization
-                    ) {
-                        VideoStabilizationMode.getMode(camera)
-                    } else {
-                        VideoStabilizationMode.OFF
-                    }
-                )
-                .setEdgeMode(
-                    sharedPreferences.edgeMode?.takeIf {
-                        camera.supportedEdgeModes.contains(it) && when (cameraMode) {
-                            CameraMode.PHOTO -> photoCaptureMode !=
-                                    ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
-                                    EdgeMode.ALLOWED_MODES_ON_ZSL.contains(it)
-
-                            CameraMode.VIDEO -> EdgeMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
-
-                            CameraMode.QR -> false
-                        }
-                    }
-                )
-                .setNoiseReductionMode(
-                    sharedPreferences.noiseReductionMode?.takeIf {
-                        camera.supportedNoiseReductionModes.contains(it) && when (cameraMode) {
-                            CameraMode.PHOTO -> photoCaptureMode !=
-                                    ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
-                                    NoiseReductionMode.ALLOWED_MODES_ON_ZSL.contains(it)
-
-                            CameraMode.VIDEO ->
-                                NoiseReductionMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
-
-                            CameraMode.QR -> false
-                        }
-                    }
-                )
-                .setShadingMode(
-                    sharedPreferences.shadingMode?.takeIf {
-                        camera.supportedShadingModes.contains(it) && when (cameraMode) {
-                            CameraMode.PHOTO -> photoCaptureMode !=
-                                    ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
-                                    ShadingMode.ALLOWED_MODES_ON_ZSL.contains(it)
-
-                            CameraMode.VIDEO ->
-                                ShadingMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
-
-                            CameraMode.QR -> false
-                        }
-                    }
-                )
-                .setColorCorrectionAberrationMode(
-                    sharedPreferences.colorCorrectionAberrationMode?.takeIf {
-                        camera.supportedColorCorrectionAberrationModes.contains(it) && when (cameraMode) {
-                            CameraMode.PHOTO -> photoCaptureMode !=
-                                    ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
-                                    ColorCorrectionAberrationMode.ALLOWED_MODES_ON_ZSL.contains(
-                                        it
-                                    )
-
-                            CameraMode.VIDEO ->
-                                ColorCorrectionAberrationMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(
-                                    it
-                                )
-
-                            CameraMode.QR -> false
-                        }
-                    }
-                )
-                .setDistortionCorrectionMode(
-                    sharedPreferences.distortionCorrectionMode?.takeIf {
-                        camera.supportedDistortionCorrectionModes.contains(it) && when (cameraMode) {
-                            CameraMode.PHOTO -> photoCaptureMode !=
-                                    ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
-                                    DistortionCorrectionMode.ALLOWED_MODES_ON_ZSL.contains(it)
-
-                            CameraMode.VIDEO ->
-                                DistortionCorrectionMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
-
-                            CameraMode.QR -> false
-                        }
-                    }
-                )
-                .setHotPixelMode(
-                    sharedPreferences.hotPixelMode?.takeIf {
-                        camera.supportedHotPixelModes.contains(it) && when (cameraMode) {
-                            CameraMode.PHOTO -> photoCaptureMode !=
-                                    ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
-                                    HotPixelMode.ALLOWED_MODES_ON_ZSL.contains(it)
-
-                            CameraMode.VIDEO ->
-                                HotPixelMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
-
-                            CameraMode.QR -> false
-                        }
-                    }
-                )
-                .build()
+            // Set Camera2 CaptureRequest options and PRO mode manual controls
+            applyProParameters()
         }
 
         // Restore settings that can be set on the fly
@@ -1800,6 +1728,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             when (cameraMode) {
                 CameraMode.PHOTO -> sharedPreferences.photoFlashMode
                 CameraMode.VIDEO -> sharedPreferences.videoFlashMode
+                CameraMode.PRO,
                 CameraMode.QR -> FlashMode.OFF
             }.takeIf { supportedFlashModes.contains(it) } ?: FlashMode.OFF
         )
@@ -1817,6 +1746,142 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     }
 
     /**
+     * Set the Camera2 CaptureRequest options for the current mode and settings.
+     * Does nothing if the camera isn't ready yet, binding will set them once it is.
+     */
+    private fun updateCaptureRequestOptions() {
+        val camera2CameraControl = cameraController.camera2CameraControl ?: return
+
+        // Set Camera2 CaptureRequest options
+        camera2CameraControl.captureRequestOptions = CaptureRequestOptions.Builder()
+            .setFrameRate(
+                if (cameraMode == CameraMode.VIDEO) {
+                    videoFrameRate
+                } else {
+                    null
+                }
+            )
+            .setVideoStabilizationMode(
+                if (cameraMode == CameraMode.VIDEO &&
+                    sharedPreferences.videoStabilization
+                ) {
+                    VideoStabilizationMode.getMode(camera)
+                } else {
+                    VideoStabilizationMode.OFF
+                }
+            )
+            .setEdgeMode(
+                sharedPreferences.edgeMode?.takeIf {
+                    camera.supportedEdgeModes.contains(it) && when (cameraMode) {
+                        CameraMode.PRO, CameraMode.PHOTO -> photoCaptureMode !=
+                                ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
+                                EdgeMode.ALLOWED_MODES_ON_ZSL.contains(it)
+
+                        CameraMode.VIDEO -> EdgeMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
+
+                        CameraMode.QR -> false
+                    }
+                }
+            )
+            .setNoiseReductionMode(
+                sharedPreferences.noiseReductionMode?.takeIf {
+                    camera.supportedNoiseReductionModes.contains(it) && when (cameraMode) {
+                        CameraMode.PRO, CameraMode.PHOTO -> photoCaptureMode !=
+                                ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
+                                NoiseReductionMode.ALLOWED_MODES_ON_ZSL.contains(it)
+
+                        CameraMode.VIDEO ->
+                            NoiseReductionMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
+
+                        CameraMode.QR -> false
+                    }
+                }
+            )
+            .setShadingMode(
+                sharedPreferences.shadingMode?.takeIf {
+                    camera.supportedShadingModes.contains(it) && when (cameraMode) {
+                        CameraMode.PRO, CameraMode.PHOTO -> photoCaptureMode !=
+                                ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
+                                ShadingMode.ALLOWED_MODES_ON_ZSL.contains(it)
+
+                        CameraMode.VIDEO ->
+                            ShadingMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
+
+                        CameraMode.QR -> false
+                    }
+                }
+            )
+            .setColorCorrectionAberrationMode(
+                sharedPreferences.colorCorrectionAberrationMode?.takeIf {
+                    camera.supportedColorCorrectionAberrationModes.contains(it) && when (cameraMode) {
+                        CameraMode.PRO, CameraMode.PHOTO -> photoCaptureMode !=
+                                ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
+                                ColorCorrectionAberrationMode.ALLOWED_MODES_ON_ZSL.contains(
+                                    it
+                                )
+
+                        CameraMode.VIDEO ->
+                            ColorCorrectionAberrationMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(
+                                it
+                            )
+
+                        CameraMode.QR -> false
+                    }
+                }
+            )
+            .setDistortionCorrectionMode(
+                sharedPreferences.distortionCorrectionMode?.takeIf {
+                    camera.supportedDistortionCorrectionModes.contains(it) && when (cameraMode) {
+                        CameraMode.PRO, CameraMode.PHOTO -> photoCaptureMode !=
+                                ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
+                                DistortionCorrectionMode.ALLOWED_MODES_ON_ZSL.contains(it)
+
+                        CameraMode.VIDEO ->
+                            DistortionCorrectionMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
+
+                        CameraMode.QR -> false
+                    }
+                }
+            )
+            .setHotPixelMode(
+                sharedPreferences.hotPixelMode?.takeIf {
+                    camera.supportedHotPixelModes.contains(it) && when (cameraMode) {
+                        CameraMode.PRO, CameraMode.PHOTO -> photoCaptureMode !=
+                                ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG ||
+                                HotPixelMode.ALLOWED_MODES_ON_ZSL.contains(it)
+
+                        CameraMode.VIDEO ->
+                            HotPixelMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)
+
+                        CameraMode.QR -> false
+                    }
+                }
+            )
+            .setProParameters(
+                proControlsLayout.parameters.takeIf { cameraMode == CameraMode.PRO }
+            )
+            .build()
+    }
+
+    /**
+     * Apply the manual controls of PRO mode, including the ones that go through CameraX.
+     * Outside of PRO mode this resets them.
+     */
+    private fun applyProParameters() {
+        val proParameters = proControlsLayout.parameters.takeIf { cameraMode == CameraMode.PRO }
+
+        // Exposure compensation needs auto exposure, which manual exposure turns off
+        cameraController.cameraControl?.setExposureCompensationIndex(
+            proParameters?.takeUnless { it.isManualExposure }?.exposureCompensation ?: 0
+        )
+
+        // With manual focus a tap can't focus, don't pretend it does
+        cameraController.isTapToFocusEnabled = proParameters?.isManualFocus != true
+
+        updateCaptureRequestOptions()
+    }
+
+    /**
      * Change the current camera mode and restarts the stream
      */
     private fun changeCameraMode(cameraMode: CameraMode) {
@@ -1829,6 +1894,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         }
 
         when (cameraMode) {
+            CameraMode.PRO,
             CameraMode.PHOTO -> {
                 if (this.cameraMode == CameraMode.VIDEO) {
                     startShutterAnimation(ShutterAnimation.VideoToPhoto)
@@ -1853,7 +1919,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     return
                 }
 
-                if (this.cameraMode == CameraMode.PHOTO) {
+                if (this.cameraMode.capturesPhotos) {
                     startShutterAnimation(ShutterAnimation.PhotoToVideo)
                 } else {
                     startShutterAnimation(ShutterAnimation.InitVideo)
@@ -2415,6 +2481,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         // Rotate sliders
         exposureLevel.screenRotation = screenRotation
         zoomLevel.screenRotation = screenRotation
+        proControlsLayout.screenRotation = screenRotation
 
         // Rotate secondary top bar buttons
         ConstraintLayout::class.safeCast(

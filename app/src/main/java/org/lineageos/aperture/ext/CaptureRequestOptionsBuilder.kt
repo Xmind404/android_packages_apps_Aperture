@@ -15,8 +15,10 @@ import org.lineageos.aperture.models.EdgeMode
 import org.lineageos.aperture.models.FrameRate
 import org.lineageos.aperture.models.HotPixelMode
 import org.lineageos.aperture.models.NoiseReductionMode
+import org.lineageos.aperture.models.ProParameters
 import org.lineageos.aperture.models.ShadingMode
 import org.lineageos.aperture.models.VideoStabilizationMode
+import org.lineageos.aperture.models.WhiteBalanceMode
 
 @androidx.camera.camera2.interop.ExperimentalCamera2Interop
 fun <ValueT> CaptureRequestOptions.Builder.setOrClearCaptureRequestOption(
@@ -138,3 +140,45 @@ fun CaptureRequestOptions.Builder.setHotPixelMode(
         null -> null
     }
 )
+
+/**
+ * Apply the manual controls of PRO mode. Pass null to give control back to CameraX
+ * (every key this sets gets cleared).
+ */
+@androidx.camera.camera2.interop.ExperimentalCamera2Interop
+fun CaptureRequestOptions.Builder.setProParameters(
+    proParameters: ProParameters?
+): CaptureRequestOptions.Builder {
+    val manualExposure = proParameters?.takeIf { it.isManualExposure }
+    val manualFocus = proParameters?.focusDistance
+    val whiteBalanceMode = proParameters?.whiteBalanceMode?.takeIf {
+        it != WhiteBalanceMode.AUTO
+    }
+
+    return setOrClearCaptureRequestOption(
+        CaptureRequest.CONTROL_AE_MODE,
+        manualExposure?.let { CameraMetadata.CONTROL_AE_MODE_OFF }
+    ).setOrClearCaptureRequestOption(
+        CaptureRequest.SENSOR_SENSITIVITY,
+        manualExposure?.iso
+    ).setOrClearCaptureRequestOption(
+        CaptureRequest.SENSOR_EXPOSURE_TIME,
+        manualExposure?.exposureTime
+    ).setOrClearCaptureRequestOption(
+        // With AE off the frame duration is manual too: keep the preview at 30 fps for short
+        // exposures, longer ones need at least as long as the exposure itself
+        CaptureRequest.SENSOR_FRAME_DURATION,
+        manualExposure?.exposureTime?.coerceAtLeast(PRO_MIN_FRAME_DURATION_NS)
+    ).setOrClearCaptureRequestOption(
+        CaptureRequest.CONTROL_AF_MODE,
+        manualFocus?.let { CameraMetadata.CONTROL_AF_MODE_OFF }
+    ).setOrClearCaptureRequestOption(
+        CaptureRequest.LENS_FOCUS_DISTANCE,
+        manualFocus
+    ).setOrClearCaptureRequestOption(
+        CaptureRequest.CONTROL_AWB_MODE,
+        whiteBalanceMode?.awbMode
+    )
+}
+
+private const val PRO_MIN_FRAME_DURATION_NS = 1_000_000_000L / 30

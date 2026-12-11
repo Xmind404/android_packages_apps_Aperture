@@ -12,6 +12,17 @@ enum class CameraMode(
     @StringRes val title: Int,
     val supportedFlashModes: Set<FlashMode> = setOf(FlashMode.OFF),
 ) {
+    /**
+     * Photo mode with manual controls. The flash can't fire with manual exposure (AE off),
+     * so only the torch is offered.
+     */
+    PRO(
+        R.string.camera_mode_pro,
+        setOf(
+            FlashMode.OFF,
+            FlashMode.TORCH,
+        ),
+    ),
     PHOTO(
         R.string.camera_mode_photo,
         setOf(
@@ -28,5 +39,11 @@ enum class CameraMode(
             FlashMode.TORCH,
         ),
     ),
-    QR(R.string.camera_mode_qr),
+    QR(R.string.camera_mode_qr);
+
+    /**
+     * Whether this mode captures still photos.
+     */
+    val capturesPhotos: Boolean
+        get() = this == PRO || this == PHOTO
 }

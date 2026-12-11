@@ -249,4 +249,27 @@
     <string name="video_mirror_mode_off">Off</string>
     <string name="video_mirror_mode_on">On</string>
     <string name="video_mirror_mode_on_ffc_only">Front facing camera only</string>
+
+    <!-- PRO mode -->
+    <string name="camera_mode_pro" translatable="false">Pro</string>
+    <string name="pro_auto" translatable="false">Auto</string>
+    <string name="pro_setting_button_format" translatable="false">%1$s\n%2$s</string>
+    <string name="pro_setting_ev_short" translatable="false">EV</string>
+    <string name="pro_setting_iso_short" translatable="false">ISO</string>
+    <string name="pro_setting_shutter_speed_short" translatable="false">S</string>
+    <string name="pro_setting_focus_short" translatable="false">F</string>
+    <string name="pro_setting_white_balance_short" translatable="false">WB</string>
+    <string name="pro_setting_iso" translatable="false">ISO</string>
+    <string name="white_balance_auto" translatable="false">Auto</string>
+    <string name="pro_setting_ev">Exposure compensation</string>
+    <string name="pro_setting_shutter_speed">Shutter speed</string>
+    <string name="pro_setting_focus">Focus</string>
+    <string name="pro_setting_white_balance">White balance</string>
+    <string name="white_balance_incandescent">Incandescent</string>
+    <string name="white_balance_fluorescent">Fluorescent</string>
+    <string name="white_balance_warm_fluorescent">Warm fluorescent</string>
+    <string name="white_balance_daylight">Daylight</string>
+    <string name="white_balance_cloudy_daylight">Cloudy</string>
+    <string name="white_balance_twilight">Twilight</string>
+    <string name="white_balance_shade">Shade</string>
 </resources>

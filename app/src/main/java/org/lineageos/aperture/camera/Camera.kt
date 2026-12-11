@@ -9,6 +9,7 @@ import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraMetadata
 import android.os.Build
 import android.util.Range
+import android.util.Rational
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
 import androidx.camera.core.CameraInfo
 import androidx.camera.core.CameraSelector
@@ -29,6 +30,7 @@ import org.lineageos.aperture.models.ShadingMode
 import org.lineageos.aperture.models.VideoDynamicRange
 import org.lineageos.aperture.models.VideoQualityInfo
 import org.lineageos.aperture.models.VideoStabilizationMode
+import org.lineageos.aperture.models.WhiteBalanceMode
 import org.lineageos.aperture.viewmodels.CameraViewModel
 
 /**
@@ -225,6 +227,51 @@ class Camera(cameraInfo: CameraInfo, model: CameraViewModel) : BaseCamera(camera
             }
         }
     }.toSet()
+
+    // Manual controls (PRO mode)
+    val exposureCompensationStep: Rational = cameraInfo.exposureState.exposureCompensationStep
+
+    private val availableCapabilities = camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES
+    ) ?: IntArray(0)
+
+    /**
+     * Whether ISO, exposure time and focus distance can be set manually.
+     */
+    private val supportsManualSensor = availableCapabilities.contains(
+        CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR
+    )
+
+    /**
+     * Supported ISO range, null if manual exposure isn't supported.
+     */
+    val isoRange: Range<Int>? = camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.SENSOR_INFO_SENSITIVITY_RANGE
+    )?.takeIf { supportsManualSensor }
+
+    /**
+     * Supported exposure time range in nanoseconds, null if manual exposure isn't supported.
+     */
+    val exposureTimeRange: Range<Long>? = camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE
+    )?.takeIf { supportsManualSensor }
+
+    val supportsManualExposure = isoRange != null && exposureTimeRange != null
+
+    /**
+     * Closest focus distance in diopters, 0 for fixed focus lenses.
+     */
+    val minimumFocusDistance = camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE
+    ) ?: 0f
+
+    val supportsManualFocus = supportsManualSensor && minimumFocusDistance > 0f
+
+    val supportedWhiteBalanceModes = (camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.CONTROL_AWB_AVAILABLE_MODES
+    ) ?: IntArray(0)).mapNotNull {
+        WhiteBalanceMode.fromAwbMode(it)
+    }.sorted().ifEmpty { listOf(WhiteBalanceMode.AUTO) }
 
     /**
      * The supported flash modes of this camera.

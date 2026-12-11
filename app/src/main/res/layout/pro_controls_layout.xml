@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <!-- Adjustment panel of the selected setting -->
+    <LinearLayout
+        android:id="@+id/proAdjustLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/proSettingTitleTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="96dp"
+            android:maxLines="2"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:typeface="monospace" />
+
+        <org.lineageos.aperture.ui.HorizontalSlider
+            android:id="@+id/proSlider"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginHorizontal="8dp"
+            android:layout_weight="1"
+            app:thumbColor="@android:color/white"
+            app:thumbTextColor="@android:color/black"
+            app:thumbTextSize="9dp"
+            app:trackColor="#7FCCCCCC" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/proAutoButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:paddingHorizontal="12dp"
+            android:text="@string/pro_auto"
+            android:textColor="@color/pro_setting_button_text"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+
+    </LinearLayout>
+
+    <!-- One button per setting, showing its current value -->
+    <LinearLayout
+        android:id="@+id/proSettingsButtonsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp" />
+
+</merge>

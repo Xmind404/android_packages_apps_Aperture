@@ -92,7 +92,7 @@
         android:layout_width="250dp"
         android:layout_height="32dp"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
+        app:layout_constraintBottom_toTopOf="@+id/proControlsLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:thumbColor="@android:color/white"
@@ -117,6 +117,18 @@
         app:trackColorGradientCenter="#636363"
         app:trackColorGradientEnd="#242424"
         app:trackColorGradientStart="#8d9299" />
+
+    <!-- PRO mode manual controls -->
+    <org.lineageos.aperture.ui.ProControlsLayout
+        android:id="@+id/proControlsLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="#99000000"
+        android:paddingBottom="4dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/secondaryTopBarLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <HorizontalScrollView
         android:id="@+id/secondaryTopBarLayout"
