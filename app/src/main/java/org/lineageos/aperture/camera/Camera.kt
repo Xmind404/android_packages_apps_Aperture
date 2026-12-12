@@ -269,7 +269,7 @@ class Camera(cameraInfo: CameraInfo, model: CameraViewModel) : BaseCamera(camera
 
     val supportedWhiteBalanceModes = (camera2CameraInfo.getCameraCharacteristic(
         CameraCharacteristics.CONTROL_AWB_AVAILABLE_MODES
-    ) ?: IntArray(0)).mapNotNull {
+    ) ?: IntArray(0)).toList().mapNotNull {
         WhiteBalanceMode.fromAwbMode(it)
     }.sorted().ifEmpty { listOf(WhiteBalanceMode.AUTO) }
 
