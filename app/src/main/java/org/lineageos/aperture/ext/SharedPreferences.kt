@@ -492,6 +492,7 @@ internal val SharedPreferences.videoMirrorMode: VideoMirrorMode
 internal fun stringToGestureAction(string: String?) = when (string) {
     "shutter" -> GestureAction.SHUTTER
     "focus" -> GestureAction.FOCUS
+    "focus_and_shutter" -> GestureAction.FOCUS_AND_SHUTTER
     "mic_mute" -> GestureAction.MIC_MUTE
     "zoom" -> GestureAction.ZOOM
     "volume", "default" -> GestureAction.DEFAULT // volume for compat
@@ -514,6 +515,7 @@ internal fun SharedPreferences.getHardwareKeyInvert(
 internal fun gestureActionToString(gestureAction: GestureAction) = when (gestureAction) {
     GestureAction.SHUTTER -> "shutter"
     GestureAction.FOCUS -> "focus"
+    GestureAction.FOCUS_AND_SHUTTER -> "focus_and_shutter"
     GestureAction.MIC_MUTE -> "mic_mute"
     GestureAction.ZOOM -> "zoom"
     GestureAction.DEFAULT -> "default"

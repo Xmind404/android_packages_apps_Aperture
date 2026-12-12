@@ -166,6 +166,7 @@
     <string name="error_no_cameras_available">No se encontraron cámaras en el dispositivo, no se puede iniciar la aplicación.</string>
     <string name="gesture_action_shutter">Obturador</string>
     <string name="gesture_action_focus">Enfocar</string>
+    <string name="gesture_action_focus_and_shutter">Enfocar y luego obturador</string>
     <string name="gesture_action_mic_mute">Silenciar micrófono</string>
     <string name="gesture_action_zoom">Zoom</string>
     <string name="gesture_action_default">Por defecto de Android</string>

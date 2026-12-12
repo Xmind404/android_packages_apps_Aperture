@@ -18,6 +18,7 @@
     <!-- Generic gesture actions, w/ default, w/ two-way -->
     <string-array name="gesture_actions_entries" translatable="false">
         <item>@string/gesture_action_shutter</item>
+        <item>@string/gesture_action_focus_and_shutter</item>
         <item>@string/gesture_action_focus</item>
         <item>@string/gesture_action_mic_mute</item>
         <item>@string/gesture_action_zoom</item>
@@ -27,6 +28,7 @@
 
     <string-array name="gesture_actions_values" translatable="false">
         <item>shutter</item>
+        <item>focus_and_shutter</item>
         <item>focus</item>
         <item>mic_mute</item>
         <item>zoom</item>
@@ -37,6 +39,7 @@
     <!-- Generic gesture actions, w/ default, w/o two-way -->
     <string-array name="gesture_actions_no_two_way_entries" translatable="false">
         <item>@string/gesture_action_shutter</item>
+        <item>@string/gesture_action_focus_and_shutter</item>
         <item>@string/gesture_action_focus</item>
         <item>@string/gesture_action_mic_mute</item>
         <item>@string/gesture_action_default</item>
@@ -45,6 +48,7 @@
 
     <string-array name="gesture_actions_no_two_way_values" translatable="false">
         <item>shutter</item>
+        <item>focus_and_shutter</item>
         <item>focus</item>
         <item>mic_mute</item>
         <item>default</item>
@@ -54,6 +58,7 @@
     <!-- Generic gesture actions, w/o default, w/ two-way -->
     <string-array name="gesture_actions_no_default_entries" translatable="false">
         <item>@string/gesture_action_shutter</item>
+        <item>@string/gesture_action_focus_and_shutter</item>
         <item>@string/gesture_action_focus</item>
         <item>@string/gesture_action_mic_mute</item>
         <item>@string/gesture_action_zoom</item>
@@ -62,6 +67,7 @@
 
     <string-array name="gesture_actions_no_default_values" translatable="false">
         <item>shutter</item>
+        <item>focus_and_shutter</item>
         <item>focus</item>
         <item>mic_mute</item>
         <item>zoom</item>
@@ -71,6 +77,7 @@
     <!-- Generic gesture actions, w/o default, w/o two-way -->
     <string-array name="gesture_actions_no_default_no_two_way_entries" translatable="false">
         <item>@string/gesture_action_shutter</item>
+        <item>@string/gesture_action_focus_and_shutter</item>
         <item>@string/gesture_action_focus</item>
         <item>@string/gesture_action_mic_mute</item>
         <item>@string/gesture_action_nothing</item>
@@ -78,6 +85,7 @@
 
     <string-array name="gesture_actions_no_default_no_two_way_values" translatable="false">
         <item>shutter</item>
+        <item>focus_and_shutter</item>
         <item>focus</item>
         <item>mic_mute</item>
         <item>nothing</item>

@@ -166,6 +166,7 @@
     <string name="error_no_cameras_available">Es wurden keine Kameras in dem Gerät gefunden, die App kann nicht gestartet werden.</string>
     <string name="gesture_action_shutter">Auslöser</string>
     <string name="gesture_action_focus">Fokus</string>
+    <string name="gesture_action_focus_and_shutter">Fokussieren, dann auslösen</string>
     <string name="gesture_action_mic_mute">Mikrofon stummschalten</string>
     <string name="gesture_action_zoom">Zoom</string>
     <string name="gesture_action_default">Android-Standard</string>

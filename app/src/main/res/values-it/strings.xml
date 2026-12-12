@@ -166,6 +166,7 @@
     <string name="error_no_cameras_available">Nessuna fotocamera trovata sul dispositivo, impossibile avviare l\'app.</string>
     <string name="gesture_action_shutter">Scatto</string>
     <string name="gesture_action_focus">Messa a fuoco</string>
+    <string name="gesture_action_focus_and_shutter">Messa a fuoco, poi scatto</string>
     <string name="gesture_action_mic_mute">Silenzia il microfono</string>
     <string name="gesture_action_zoom">Zoom</string>
     <string name="gesture_action_default">Predefiniti di Android</string>

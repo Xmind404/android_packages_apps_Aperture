@@ -166,6 +166,7 @@
     <string name="error_no_cameras_available">Aucune caméra n\'a été trouvée sur l\'appareil, impossible de démarrer l\'application.</string>
     <string name="gesture_action_shutter">Obturateur</string>
     <string name="gesture_action_focus">Mise au point</string>
+    <string name="gesture_action_focus_and_shutter">Mise au point, puis obturateur</string>
     <string name="gesture_action_mic_mute">Désactiver le microphone</string>
     <string name="gesture_action_zoom">Agrandir</string>
     <string name="gesture_action_default">Paramètres par défaut d\'Android</string>

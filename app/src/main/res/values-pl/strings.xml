@@ -166,6 +166,7 @@
     <string name="error_no_cameras_available">Nie znaleziono żadnego aparatu w urządzeniu, dlatego nie można uruchomić aplikacji.</string>
     <string name="gesture_action_shutter">Migawka</string>
     <string name="gesture_action_focus">Ostrość</string>
+    <string name="gesture_action_focus_and_shutter">Ostrość, potem migawka</string>
     <string name="gesture_action_mic_mute">Wyciszanie mikrofonu</string>
     <string name="gesture_action_zoom">Powiększenie</string>
     <string name="gesture_action_default">Domyślnie dla systemu Android</string>

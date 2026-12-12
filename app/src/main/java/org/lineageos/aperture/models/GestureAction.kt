@@ -23,6 +23,11 @@ enum class GestureAction(
     FOCUS(false),
 
     /**
+     * Focus, then simulate a shutter click once done. Same as [SHUTTER] when recording videos.
+     */
+    FOCUS_AND_SHUTTER(false),
+
+    /**
      * Microphone mute during video recording.
      */
     MIC_MUTE(false),

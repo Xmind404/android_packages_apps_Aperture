@@ -318,6 +318,11 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     private val imageAnalyzer by lazy { QrImageAnalyzer(this, lifecycleScope) }
     private val isGoogleLensAvailable by lazy { GoogleLensUtils.isGoogleLensAvailable(this) }
 
+    // Focus and shutter gesture action
+    private var keyFocusInProgress = false
+    private var keyFocusPending = false
+    private var shutterAfterKeyFocus = false
+
     private var viewFinderTouchEvent: MotionEvent? = null
     private val gestureDetector by lazy {
         GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
@@ -386,6 +391,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
                 MSG_HIDE_EXPOSURE_SLIDER -> {
                     exposureLevel.isVisible = false
+                }
+
+                MSG_KEY_FOCUS_TIMEOUT -> {
+                    onKeyFocusDone()
                 }
             }
         }
@@ -771,6 +780,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     }.start()
 
                     handler.sendMessageDelayed(handler.obtainMessage(MSG_HIDE_FOCUS_RING), 500)
+
+                    onKeyFocusDone()
                 }
             }
         }
@@ -783,6 +794,11 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             return@setOnTouchListener gestureDetector.onTouchEvent(event)
         }
         viewFinder.setOnClickListener {
+            // Focusing with a key before taking a photo must not change the exposure
+            if (keyFocusInProgress) {
+                return@setOnClickListener
+            }
+
             // PRO mode has its own exposure compensation control, keep its value
             if (cameraMode == CameraMode.PRO) {
                 secondaryTopBarLayout.slideDown()
@@ -1239,6 +1255,9 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     }
 
     override fun onPause() {
+        // Forget about a photo still waiting for focus
+        cancelKeyFocus()
+
         // Remove location and location updates
         locationListener.unregister()
 
@@ -2634,6 +2653,50 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         }
     }
 
+    /**
+     * Focus on the center of the preview because of a key press, without touching the exposure.
+     * [onKeyFocusDone] is called once focused, or after a while if the camera can't focus.
+     */
+    private fun startKeyFocus() {
+        cancelKeyFocus()
+
+        // With manual focus there's nothing to wait for
+        if (!cameraController.isTapToFocusEnabled) {
+            return
+        }
+
+        keyFocusPending = true
+        handler.sendMessageDelayed(
+            handler.obtainMessage(MSG_KEY_FOCUS_TIMEOUT), KEY_FOCUS_TIMEOUT_MS
+        )
+
+        keyFocusInProgress = true
+        viewFinderTouchEvent = null
+        viewFinder.performClick()
+        keyFocusInProgress = false
+    }
+
+    private fun cancelKeyFocus() {
+        handler.removeMessages(MSG_KEY_FOCUS_TIMEOUT)
+        keyFocusPending = false
+        shutterAfterKeyFocus = false
+    }
+
+    private fun onKeyFocusDone() {
+        if (!keyFocusPending) {
+            return
+        }
+
+        val takePhoto = shutterAfterKeyFocus
+        cancelKeyFocus()
+
+        if (takePhoto && cameraMode.capturesPhotos && shutterButton.isEnabled &&
+            !capturePreviewLayout.isVisible
+        ) {
+            shutterButton.performClick()
+        }
+    }
+
     private fun handleHardwareKeyDown(
         keyCode: Int, event: KeyEvent?
     ) = HardwareKey.match(keyCode)?.let { (hardwareKey, tempIncrease) ->
@@ -2658,6 +2721,16 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     event?.repeatCount == 0
                 ) {
                     shutterButton.performClick()
+                }
+                true
+            }
+
+            GestureAction.FOCUS_AND_SHUTTER -> {
+                if (event?.repeatCount == 0 && shutterButton.isEnabled) {
+                    when {
+                        cameraMode == CameraMode.VIDEO -> shutterButton.performClick()
+                        cameraMode.capturesPhotos -> startKeyFocus()
+                    }
                 }
                 true
             }
@@ -2727,6 +2800,20 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 true
             }
 
+            GestureAction.FOCUS_AND_SHUTTER -> {
+                if (cameraMode.capturesPhotos) {
+                    // Take the photo now if already focused, otherwise as soon as it is
+                    if (keyFocusPending) {
+                        shutterAfterKeyFocus = true
+                    } else if (shutterButton.isEnabled) {
+                        shutterButton.performClick()
+                    }
+                } else if (cameraMode == CameraMode.VIDEO && shutterButton.isEnabled) {
+                    shutterButton.performClick()
+                }
+                true
+            }
+
             GestureAction.FOCUS -> {
                 true
             }
@@ -2772,6 +2859,12 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         private const val MSG_HIDE_FOCUS_RING = 1
         private const val MSG_HIDE_EXPOSURE_SLIDER = 2
         private const val MSG_ON_PINCH_TO_ZOOM = 3
+        private const val MSG_KEY_FOCUS_TIMEOUT = 4
+
+        /**
+         * How long to wait for focus before taking the photo anyway.
+         */
+        private const val KEY_FOCUS_TIMEOUT_MS = 2000L
 
         private const val SINGLE_CAPTURE_PHOTO_BUFFER_INITIAL_SIZE_BYTES = 8 * 1024 * 1024 // 8 MiB
 

@@ -217,6 +217,7 @@
     <!-- Gesture actions -->
     <string name="gesture_action_shutter">Shutter</string>
     <string name="gesture_action_focus">Focus</string>
+    <string name="gesture_action_focus_and_shutter">Focus, then shutter</string>
     <string name="gesture_action_mic_mute">Microphone mute</string>
     <string name="gesture_action_zoom">Zoom</string>
     <string name="gesture_action_default">Android\'s default</string>
