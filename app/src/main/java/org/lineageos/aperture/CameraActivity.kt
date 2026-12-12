@@ -304,6 +304,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     private var scrollZoomTarget: Float? = null
     private var scrollZoomLastEventTime = 0L
 
+    // Keyboard touchpad gestures
+    private var touchpadScrollIsHorizontal = true
+    private var touchpadScrollLastEventTime = Long.MIN_VALUE / 2
+
     private val supportedFlashModes: Set<FlashMode>
         get() = cameraMode.supportedFlashModes.intersect(camera.supportedFlashModes)
 
@@ -1311,16 +1315,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             val hScroll = ev.getAxisValue(MotionEvent.AXIS_HSCROLL)
             val vScroll = ev.getAxisValue(MotionEvent.AXIS_VSCROLL)
 
-            val handledHorizontal = hScroll != 0f && handleTouchpadScroll(
-                sharedPreferences.touchpadHorizontalAction, -hScroll, ev.eventTime, true
-            )
-            val handledVertical = vScroll != 0f && handleTouchpadScroll(
-                sharedPreferences.touchpadVerticalAction, -vScroll, ev.eventTime, false
-            )
-
-            // Only consume the event if there's nothing else to handle
-            if ((handledHorizontal || handledVertical) &&
-                (hScroll == 0f || handledHorizontal) && (vScroll == 0f || handledVertical)
+            if ((hScroll != 0f || vScroll != 0f) &&
+                handleTouchpadScroll(-hScroll, -vScroll, ev.eventTime)
             ) {
                 return true
             }
@@ -2658,12 +2654,47 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     }
 
     /**
-     * Handle a swipe on the keyboard touchpad.
+     * Handle a swipe on the keyboard touchpad. The direction of the first swipe is kept until the
+     * touchpad is idle for a moment, so that zooming doesn't change the exposure by accident.
+     * @param hSteps Horizontal scroll units, positive when swiping right
+     * @param vSteps Vertical scroll units, positive when swiping up
+     * @return Whether the event must not be handled by anything else
+     */
+    private fun handleTouchpadScroll(hSteps: Float, vSteps: Float, eventTime: Long): Boolean {
+        val isHorizontal = abs(hSteps) >= abs(vSteps)
+
+        val isOtherDirectionActive = touchpadScrollIsHorizontal != isHorizontal &&
+                eventTime - touchpadScrollLastEventTime < TOUCHPAD_DIRECTION_TIMEOUT_MS
+        if (isOtherDirectionActive) {
+            touchpadScrollLastEventTime = eventTime
+            return true
+        }
+
+        val handled = when (isHorizontal) {
+            true -> handleTouchpadSwipe(
+                sharedPreferences.touchpadHorizontalAction, hSteps, eventTime, true
+            )
+
+            false -> handleTouchpadSwipe(
+                sharedPreferences.touchpadVerticalAction, vSteps, eventTime, false
+            )
+        }
+
+        if (handled) {
+            touchpadScrollIsHorizontal = isHorizontal
+            touchpadScrollLastEventTime = eventTime
+        }
+
+        return handled
+    }
+
+    /**
+     * Run the action of a swipe on the keyboard touchpad.
      * @param action The action configured for the swipe direction
      * @param steps Scroll units, positive when swiping right or up
      * @return Whether the swipe was used
      */
-    private fun handleTouchpadScroll(
+    private fun handleTouchpadSwipe(
         action: TouchpadAction, steps: Float, eventTime: Long, isHorizontal: Boolean
     ): Boolean {
         // In PRO mode horizontal swipes adjust the selected manual setting, if any
@@ -2919,6 +2950,11 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
          * it's wide, so one swipe goes from the middle to the end of the slider.
          */
         private const val SCROLL_EXPOSURE_STEP = 0.08f
+
+        /**
+         * How long the keyboard touchpad must be idle before swiping in the other direction works.
+         */
+        private const val TOUCHPAD_DIRECTION_TIMEOUT_MS = 500L
 
         private const val MSG_HIDE_ZOOM_SLIDER = 0
         private const val MSG_HIDE_FOCUS_RING = 1
