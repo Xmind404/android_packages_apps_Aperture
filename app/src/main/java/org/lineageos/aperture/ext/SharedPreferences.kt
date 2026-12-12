@@ -27,6 +27,7 @@ import org.lineageos.aperture.models.NoiseReductionMode
 import org.lineageos.aperture.models.ShadingMode
 import org.lineageos.aperture.models.StorageLocation
 import org.lineageos.aperture.models.TimerMode
+import org.lineageos.aperture.models.TouchpadAction
 import org.lineageos.aperture.models.VideoDynamicRange
 import org.lineageos.aperture.models.VideoMirrorMode
 
@@ -521,3 +522,30 @@ internal fun gestureActionToString(gestureAction: GestureAction) = when (gesture
     GestureAction.DEFAULT -> "default"
     GestureAction.NOTHING -> "nothing"
 }
+
+// Keyboard touchpad gestures
+private const val TOUCHPAD_GESTURES_KEY = "touchpad_gestures"
+private const val TOUCHPAD_GESTURES_DEFAULT = true
+private const val TOUCHPAD_HORIZONTAL_ACTION_KEY = "touchpad_horizontal_action"
+private const val TOUCHPAD_VERTICAL_ACTION_KEY = "touchpad_vertical_action"
+
+private fun SharedPreferences.getTouchpadAction(
+    key: String, defaultAction: TouchpadAction
+) = when {
+    !touchpadGestures -> TouchpadAction.NOTHING
+    else -> when (getString(key, null)) {
+        "zoom" -> TouchpadAction.ZOOM
+        "exposure" -> TouchpadAction.EXPOSURE
+        "nothing" -> TouchpadAction.NOTHING
+        else -> defaultAction
+    }
+}
+
+internal val SharedPreferences.touchpadGestures: Boolean
+    get() = getBoolean(TOUCHPAD_GESTURES_KEY, TOUCHPAD_GESTURES_DEFAULT)
+
+internal val SharedPreferences.touchpadHorizontalAction: TouchpadAction
+    get() = getTouchpadAction(TOUCHPAD_HORIZONTAL_ACTION_KEY, TouchpadAction.ZOOM)
+
+internal val SharedPreferences.touchpadVerticalAction: TouchpadAction
+    get() = getTouchpadAction(TOUCHPAD_VERTICAL_ACTION_KEY, TouchpadAction.EXPOSURE)

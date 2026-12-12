@@ -90,6 +90,12 @@
     <string name="focus_button_action_title">Acción del botón de enfoque</string>
     <string name="mute_button_action_title">Acción del botón de silencio</string>
     <string name="space_bar_action_title">Acción de la barra espaciadora</string>
+    <string name="touchpad_title">Panel táctil del teclado</string>
+    <string name="touchpad_gestures_title">Gestos del panel táctil</string>
+    <string name="touchpad_gestures_summary">Controla la cámara deslizando el dedo sobre el teclado</string>
+    <string name="touchpad_horizontal_action_title">Deslizar a la izquierda o a la derecha</string>
+    <string name="touchpad_vertical_action_title">Deslizar hacia arriba o hacia abajo</string>
+    <string name="touchpad_action_exposure">Brillo</string>
     <string name="volume_buttons_title">Botones del volumen</string>
     <string name="volume_buttons_action_title">Acción de los botones del volumen</string>
     <string name="volume_buttons_invert_title">Invertir botones del volumen</string>

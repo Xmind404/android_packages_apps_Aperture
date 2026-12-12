@@ -10,4 +10,38 @@
         app:key="single_buttons"
         app:title="@string/single_buttons_title" />
 
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:key="touchpad"
+        app:title="@string/touchpad_title">
+
+        <SwitchPreference
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="touchpad_gestures"
+            app:summary="@string/touchpad_gestures_summary"
+            app:title="@string/touchpad_gestures_title" />
+
+        <ListPreference
+            app:defaultValue="zoom"
+            app:dependency="touchpad_gestures"
+            app:entries="@array/touchpad_actions_entries"
+            app:entryValues="@array/touchpad_actions_values"
+            app:iconSpaceReserved="false"
+            app:key="touchpad_horizontal_action"
+            app:title="@string/touchpad_horizontal_action_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:defaultValue="exposure"
+            app:dependency="touchpad_gestures"
+            app:entries="@array/touchpad_actions_entries"
+            app:entryValues="@array/touchpad_actions_values"
+            app:iconSpaceReserved="false"
+            app:key="touchpad_vertical_action"
+            app:title="@string/touchpad_vertical_action_title"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

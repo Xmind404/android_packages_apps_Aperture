@@ -91,6 +91,19 @@
         <item>nothing</item>
     </string-array>
 
+    <!-- Keyboard touchpad gesture actions -->
+    <string-array name="touchpad_actions_entries" translatable="false">
+        <item>@string/gesture_action_zoom</item>
+        <item>@string/touchpad_action_exposure</item>
+        <item>@string/gesture_action_nothing</item>
+    </string-array>
+
+    <string-array name="touchpad_actions_values" translatable="false">
+        <item>zoom</item>
+        <item>exposure</item>
+        <item>nothing</item>
+    </string-array>
+
     <!-- Photo capture mode Preference -->
     <string-array name="photo_capture_mode_entries" translatable="false">
         <item>@string/photo_capture_mode_maximize_quality</item>

@@ -125,6 +125,12 @@
     <string name="focus_button_action_title">Focus button action</string>
     <string name="mute_button_action_title">Mute button action</string>
     <string name="space_bar_action_title">Space bar action</string>
+    <string name="touchpad_title">Keyboard touchpad</string>
+    <string name="touchpad_gestures_title">Touchpad gestures</string>
+    <string name="touchpad_gestures_summary">Control the camera by swiping on the keyboard</string>
+    <string name="touchpad_horizontal_action_title">Swipe left or right</string>
+    <string name="touchpad_vertical_action_title">Swipe up or down</string>
+    <string name="touchpad_action_exposure">Brightness</string>
     <string name="volume_buttons_title">Volume buttons</string>
     <string name="volume_buttons_action_title">Volume buttons action</string>
     <string name="volume_buttons_invert_title">Invert volume buttons</string>

@@ -90,6 +90,12 @@
     <string name="focus_button_action_title">Funkcja przycisku ostrości</string>
     <string name="mute_button_action_title">Funkcja przycisku wyciszania</string>
     <string name="space_bar_action_title">Funkcja spacji</string>
+    <string name="touchpad_title">Touchpad klawiatury</string>
+    <string name="touchpad_gestures_title">Gesty touchpada</string>
+    <string name="touchpad_gestures_summary">Steruj aparatem, przesuwając palcem po klawiaturze</string>
+    <string name="touchpad_horizontal_action_title">Przesunięcie w lewo lub w prawo</string>
+    <string name="touchpad_vertical_action_title">Przesunięcie w górę lub w dół</string>
+    <string name="touchpad_action_exposure">Jasność</string>
     <string name="volume_buttons_title">Przyciski głośności</string>
     <string name="volume_buttons_action_title">Funkcja przycisków głośności</string>
     <string name="volume_buttons_invert_title">Odwróć przyciski głośności</string>

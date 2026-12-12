@@ -53,6 +53,7 @@ class ProControlsLayout @JvmOverloads constructor(
      * Fractional touchpad steps not applied yet.
      */
     private var touchpadRemainder = 0f
+    private var touchpadExposureRemainder = 0f
 
     /**
      * The current manual parameters.
@@ -156,6 +157,39 @@ class ProControlsLayout @JvmOverloads constructor(
         onSliderProgressChanged(progress)
 
         return true
+    }
+
+    /**
+     * Adjust the exposure compensation from a scroll gesture, no matter which setting is selected.
+     * @param steps Scroll units, positive for a brighter photo
+     */
+    fun adjustExposureCompensation(steps: Float) {
+        val range = camera?.exposureCompensationRange ?: return
+        if (!isVisible || !isSupported(ProSetting.EXPOSURE_COMPENSATION) ||
+            !isEnabled(ProSetting.EXPOSURE_COMPENSATION)
+        ) {
+            return
+        }
+
+        touchpadExposureRemainder += steps * TOUCHPAD_EXPOSURE_STEP * (range.upper - range.lower)
+        val delta = touchpadExposureRemainder.toInt()
+        touchpadExposureRemainder -= delta
+
+        val exposureCompensation = (parameters.exposureCompensation + delta).coerceIn(
+            range.lower, range.upper
+        )
+        if (exposureCompensation == parameters.exposureCompensation) {
+            return
+        }
+
+        parameters = parameters.copy(exposureCompensation = exposureCompensation)
+
+        if (selectedSetting == ProSetting.EXPOSURE_COMPENSATION) {
+            proSlider.progress = currentProgress(ProSetting.EXPOSURE_COMPENSATION)
+        }
+
+        updateButtons()
+        onParametersChanged(parameters)
     }
 
     private fun isSupported(proSetting: ProSetting): Boolean {
@@ -393,6 +427,11 @@ class ProControlsLayout @JvmOverloads constructor(
          * Slider fraction moved per touchpad scroll unit for continuous settings.
          */
         private const val TOUCHPAD_CONTINUOUS_STEP = 0.03f
+
+        /**
+         * Fraction of the exposure compensation range per touchpad scroll unit.
+         */
+        private const val TOUCHPAD_EXPOSURE_STEP = 0.08f
 
         private fun indexOf(progress: Float, size: Int) =
             (progress * (size - 1)).roundToInt().coerceIn(0, (size - 1).coerceAtLeast(0))

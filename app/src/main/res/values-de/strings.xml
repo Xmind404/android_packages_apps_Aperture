@@ -90,6 +90,12 @@
     <string name="focus_button_action_title">Aktion für Fokustaste</string>
     <string name="mute_button_action_title">Aktion für Stummschalttaste</string>
     <string name="space_bar_action_title">Aktion für Leertaste</string>
+    <string name="touchpad_title">Tastatur-Touchpad</string>
+    <string name="touchpad_gestures_title">Touchpad-Gesten</string>
+    <string name="touchpad_gestures_summary">Kamera durch Wischen auf der Tastatur steuern</string>
+    <string name="touchpad_horizontal_action_title">Nach links oder rechts wischen</string>
+    <string name="touchpad_vertical_action_title">Nach oben oder unten wischen</string>
+    <string name="touchpad_action_exposure">Helligkeit</string>
     <string name="volume_buttons_title">Lautstärketasten</string>
     <string name="volume_buttons_action_title">Aktion für Lautstärketasten</string>
     <string name="volume_buttons_invert_title">Lautstärketasten umkehren</string>

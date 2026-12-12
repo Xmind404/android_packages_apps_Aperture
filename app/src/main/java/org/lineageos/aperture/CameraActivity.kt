@@ -146,6 +146,9 @@ import org.lineageos.aperture.ext.slideDown
 import org.lineageos.aperture.ext.smoothRotate
 import org.lineageos.aperture.ext.storageLocation
 import org.lineageos.aperture.ext.timerMode
+import org.lineageos.aperture.ext.touchpadGestures
+import org.lineageos.aperture.ext.touchpadHorizontalAction
+import org.lineageos.aperture.ext.touchpadVerticalAction
 import org.lineageos.aperture.ext.transform
 import org.lineageos.aperture.ext.updateBarsVisibility
 import org.lineageos.aperture.ext.videoDynamicRange
@@ -172,6 +175,7 @@ import org.lineageos.aperture.models.NoiseReductionMode
 import org.lineageos.aperture.models.Rotation
 import org.lineageos.aperture.models.ShadingMode
 import org.lineageos.aperture.models.TimerMode
+import org.lineageos.aperture.models.TouchpadAction
 import org.lineageos.aperture.models.VideoDynamicRange
 import org.lineageos.aperture.models.VideoMirrorMode
 import org.lineageos.aperture.models.VideoQualityInfo
@@ -1301,21 +1305,24 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         if (ev.actionMasked == MotionEvent.ACTION_SCROLL && !capturePreviewLayout.isVisible) {
+            // The KEY2 keyboard touchpad reports swipes to the right and up as negative scroll
+            // (content follows the finger), so negative increases the value. Each event only
+            // scrolls on one axis.
             val hScroll = ev.getAxisValue(MotionEvent.AXIS_HSCROLL)
-            if (hScroll != 0f) {
-                // The KEY2 keyboard touchpad reports a swipe to the right as negative
-                // horizontal scroll (content follows the finger), so negative zooms in.
-                // In PRO mode it adjusts the selected manual setting instead, if any.
-                val adjustedProSetting = cameraMode == CameraMode.PRO &&
-                        proControlsLayout.adjustSelectedSetting(-hScroll)
-                if (!adjustedProSetting) {
-                    scrollZoom(-hScroll, ev.eventTime)
-                }
+            val vScroll = ev.getAxisValue(MotionEvent.AXIS_VSCROLL)
 
-                // Only consume the event if there's nothing else to handle
-                if (ev.getAxisValue(MotionEvent.AXIS_VSCROLL) == 0f) {
-                    return true
-                }
+            val handledHorizontal = hScroll != 0f && handleTouchpadScroll(
+                sharedPreferences.touchpadHorizontalAction, -hScroll, ev.eventTime, true
+            )
+            val handledVertical = vScroll != 0f && handleTouchpadScroll(
+                sharedPreferences.touchpadVerticalAction, -vScroll, ev.eventTime, false
+            )
+
+            // Only consume the event if there's nothing else to handle
+            if ((handledHorizontal || handledVertical) &&
+                (hScroll == 0f || handledHorizontal) && (vScroll == 0f || handledVertical)
+            ) {
+                return true
             }
         }
 
@@ -2624,6 +2631,58 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     }
 
     /**
+     * Change the exposure compensation by [steps] scroll units, as if moving the exposure slider.
+     */
+    private fun scrollExposure(steps: Float) {
+        if (cameraMode == CameraMode.PRO) {
+            proControlsLayout.adjustExposureCompensation(steps)
+            return
+        }
+
+        val range = camera.exposureCompensationRange
+        if (range.lower >= range.upper) {
+            return
+        }
+
+        val previousIndex = Int.mapToRange(range, exposureLevel.progress)
+        exposureLevel.progress += steps * SCROLL_EXPOSURE_STEP
+        val index = Int.mapToRange(range, exposureLevel.progress)
+
+        if (index != previousIndex) {
+            cameraController.cameraControl?.setExposureCompensationIndex(index)
+        }
+
+        exposureLevel.isVisible = true
+        handler.removeMessages(MSG_HIDE_EXPOSURE_SLIDER)
+        handler.sendMessageDelayed(handler.obtainMessage(MSG_HIDE_EXPOSURE_SLIDER), 2000)
+    }
+
+    /**
+     * Handle a swipe on the keyboard touchpad.
+     * @param action The action configured for the swipe direction
+     * @param steps Scroll units, positive when swiping right or up
+     * @return Whether the swipe was used
+     */
+    private fun handleTouchpadScroll(
+        action: TouchpadAction, steps: Float, eventTime: Long, isHorizontal: Boolean
+    ): Boolean {
+        // In PRO mode horizontal swipes adjust the selected manual setting, if any
+        if (isHorizontal && cameraMode == CameraMode.PRO && sharedPreferences.touchpadGestures &&
+            proControlsLayout.adjustSelectedSetting(steps)
+        ) {
+            return true
+        }
+
+        when (action) {
+            TouchpadAction.ZOOM -> scrollZoom(steps, eventTime)
+            TouchpadAction.EXPOSURE -> scrollExposure(steps)
+            TouchpadAction.NOTHING -> return false
+        }
+
+        return true
+    }
+
+    /**
      * Method called when a new media have been successfully captured and saved.
      * Keep track of media items captured while in a secure lockscreen state so that they
      * can be passed to the gallery for viewing without unlocking the device. However, if the
@@ -2854,6 +2913,12 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
          */
         private const val SCROLL_ZOOM_STEP = 0.08f
         private const val SCROLL_ZOOM_BURST_TIMEOUT_MS = 250L
+
+        /**
+         * Exposure slider change per vertical scroll unit. The keyboard is about half as high as
+         * it's wide, so one swipe goes from the middle to the end of the slider.
+         */
+        private const val SCROLL_EXPOSURE_STEP = 0.08f
 
         private const val MSG_HIDE_ZOOM_SLIDER = 0
         private const val MSG_HIDE_FOCUS_RING = 1

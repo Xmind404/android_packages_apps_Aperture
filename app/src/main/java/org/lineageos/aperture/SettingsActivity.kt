@@ -222,6 +222,9 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
         private val singleButtonsPreferenceCategory by lazy {
             findPreference<PreferenceCategory>("single_buttons")
         }
+        private val touchpadPreferenceCategory by lazy {
+            findPreference<PreferenceCategory>("touchpad")
+        }
 
         // Input device listener
         private val inputDeviceListener = object : InputManager.InputDeviceListener {
@@ -359,6 +362,12 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
                     }
 
                     else -> KeyCharacterMap.deviceHasKeys(keyCodes).all { it }
+                }
+
+                if (hardwareKey == HardwareKey.SPACE) {
+                    // Only the keyboard of the BlackBerry KEY2 is a touchpad too, there's no way
+                    // to tell from the input devices, so offer it along with the space bar
+                    touchpadPreferenceCategory?.isVisible = present
                 }
 
                 if (hardwareKey.isTwoWayKey) {
