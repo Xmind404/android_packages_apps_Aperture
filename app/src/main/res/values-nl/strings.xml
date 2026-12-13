@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Demp knop actie</string>
     <string name="volume_buttons_title">Volumeknoppen</string>
     <string name="volume_buttons_action_title">Volumeknoppen functie</string>
-    <string name="volume_buttons_invert_summary">Gedrag 
-Gedrag van volume omhoog en omlaag omkeren</string>
     <string name="zoom_buttons_title">Zoomknoppen</string>
     <string name="zoom_buttons_action_title">Zoom knoppen actie</string>
     <string name="zoom_buttons_invert_title">Zoomknoppen omkeren</string>
