@@ -42,6 +42,14 @@
             app:title="@string/touchpad_vertical_action_title"
             app:useSimpleSummaryProvider="true" />
 
+        <SwitchPreference
+            app:defaultValue="false"
+            app:dependency="touchpad_gestures"
+            app:iconSpaceReserved="false"
+            app:key="touchpad_rotate"
+            app:summary="@string/touchpad_rotate_summary"
+            app:title="@string/touchpad_rotate_title" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

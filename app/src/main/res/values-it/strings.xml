@@ -94,6 +94,8 @@
     <string name="touchpad_title">Touchpad della tastiera</string>
     <string name="touchpad_gestures_title">Gesti del touchpad</string>
     <string name="touchpad_gestures_summary">Controlla la fotocamera scorrendo sulla tastiera</string>
+    <string name="touchpad_rotate_title">Ruota i gesti con lo schermo</string>
+    <string name="touchpad_rotate_summary">Con il telefono in orizzontale, le direzioni di scorrimento seguono il suo orientamento</string>
     <string name="touchpad_horizontal_action_title">Scorri a sinistra o a destra</string>
     <string name="touchpad_vertical_action_title">Scorri in alto o in basso</string>
     <string name="touchpad_action_exposure">Luminosità</string>

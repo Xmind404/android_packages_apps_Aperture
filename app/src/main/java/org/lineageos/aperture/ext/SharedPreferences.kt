@@ -528,6 +528,8 @@ private const val TOUCHPAD_GESTURES_KEY = "touchpad_gestures"
 private const val TOUCHPAD_GESTURES_DEFAULT = true
 private const val TOUCHPAD_HORIZONTAL_ACTION_KEY = "touchpad_horizontal_action"
 private const val TOUCHPAD_VERTICAL_ACTION_KEY = "touchpad_vertical_action"
+private const val TOUCHPAD_ROTATE_KEY = "touchpad_rotate"
+private const val TOUCHPAD_ROTATE_DEFAULT = false
 
 private fun SharedPreferences.getTouchpadAction(
     key: String, defaultAction: TouchpadAction
@@ -549,3 +551,6 @@ internal val SharedPreferences.touchpadHorizontalAction: TouchpadAction
 
 internal val SharedPreferences.touchpadVerticalAction: TouchpadAction
     get() = getTouchpadAction(TOUCHPAD_VERTICAL_ACTION_KEY, TouchpadAction.EXPOSURE)
+
+internal val SharedPreferences.touchpadRotate: Boolean
+    get() = getBoolean(TOUCHPAD_ROTATE_KEY, TOUCHPAD_ROTATE_DEFAULT)

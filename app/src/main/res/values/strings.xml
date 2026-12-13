@@ -129,6 +129,8 @@
     <string name="touchpad_title">Keyboard touchpad</string>
     <string name="touchpad_gestures_title">Touchpad gestures</string>
     <string name="touchpad_gestures_summary">Control the camera by swiping on the keyboard</string>
+    <string name="touchpad_rotate_title">Rotate gestures with the screen</string>
+    <string name="touchpad_rotate_summary">When the phone is held sideways, swipe directions follow its orientation</string>
     <string name="touchpad_horizontal_action_title">Swipe left or right</string>
     <string name="touchpad_vertical_action_title">Swipe up or down</string>
     <string name="touchpad_action_exposure">Brightness</string>

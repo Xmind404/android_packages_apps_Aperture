@@ -94,6 +94,8 @@
     <string name="touchpad_title">Pavé tactile du clavier</string>
     <string name="touchpad_gestures_title">Gestes du pavé tactile</string>
     <string name="touchpad_gestures_summary">Contrôler l\'appareil photo en balayant le clavier</string>
+    <string name="touchpad_rotate_title">Faire pivoter les gestes avec l\'écran</string>
+    <string name="touchpad_rotate_summary">Lorsque le téléphone est tenu à l\'horizontale, le sens des balayages suit son orientation</string>
     <string name="touchpad_horizontal_action_title">Balayer vers la gauche ou la droite</string>
     <string name="touchpad_vertical_action_title">Balayer vers le haut ou le bas</string>
     <string name="touchpad_action_exposure">Luminosité</string>

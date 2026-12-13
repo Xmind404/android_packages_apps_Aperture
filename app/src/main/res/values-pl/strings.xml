@@ -94,6 +94,8 @@
     <string name="touchpad_title">Touchpad klawiatury</string>
     <string name="touchpad_gestures_title">Gesty touchpada</string>
     <string name="touchpad_gestures_summary">Steruj aparatem, przesuwając palcem po klawiaturze</string>
+    <string name="touchpad_rotate_title">Obracaj gesty z ekranem</string>
+    <string name="touchpad_rotate_summary">Gdy trzymasz telefon poziomo, kierunki gestów dopasowują się do jego położenia</string>
     <string name="touchpad_horizontal_action_title">Przesunięcie w lewo lub w prawo</string>
     <string name="touchpad_vertical_action_title">Przesunięcie w górę lub w dół</string>
     <string name="touchpad_action_exposure">Jasność</string>

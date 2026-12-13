@@ -94,6 +94,8 @@
     <string name="touchpad_title">Tastatur-Touchpad</string>
     <string name="touchpad_gestures_title">Touchpad-Gesten</string>
     <string name="touchpad_gestures_summary">Kamera durch Wischen auf der Tastatur steuern</string>
+    <string name="touchpad_rotate_title">Gesten mit dem Bildschirm drehen</string>
+    <string name="touchpad_rotate_summary">Im Querformat richten sich die Wischrichtungen nach der Ausrichtung des Telefons</string>
     <string name="touchpad_horizontal_action_title">Nach links oder rechts wischen</string>
     <string name="touchpad_vertical_action_title">Nach oben oder unten wischen</string>
     <string name="touchpad_action_exposure">Helligkeit</string>

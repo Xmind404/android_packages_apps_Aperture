@@ -94,6 +94,8 @@
     <string name="touchpad_title">Panel táctil del teclado</string>
     <string name="touchpad_gestures_title">Gestos del panel táctil</string>
     <string name="touchpad_gestures_summary">Controla la cámara deslizando el dedo sobre el teclado</string>
+    <string name="touchpad_rotate_title">Girar los gestos con la pantalla</string>
+    <string name="touchpad_rotate_summary">Con el teléfono en horizontal, las direcciones de deslizamiento siguen su orientación</string>
     <string name="touchpad_horizontal_action_title">Deslizar a la izquierda o a la derecha</string>
     <string name="touchpad_vertical_action_title">Deslizar hacia arriba o hacia abajo</string>
     <string name="touchpad_action_exposure">Brillo</string>

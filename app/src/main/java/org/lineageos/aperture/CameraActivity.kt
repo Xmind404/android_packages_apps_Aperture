@@ -148,6 +148,7 @@ import org.lineageos.aperture.ext.storageLocation
 import org.lineageos.aperture.ext.timerMode
 import org.lineageos.aperture.ext.touchpadGestures
 import org.lineageos.aperture.ext.touchpadHorizontalAction
+import org.lineageos.aperture.ext.touchpadRotate
 import org.lineageos.aperture.ext.touchpadVerticalAction
 import org.lineageos.aperture.ext.transform
 import org.lineageos.aperture.ext.updateBarsVisibility
@@ -2656,11 +2657,25 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     /**
      * Handle a swipe on the keyboard touchpad. The direction of the first swipe is kept until the
      * touchpad is idle for a moment, so that zooming doesn't change the exposure by accident.
-     * @param hSteps Horizontal scroll units, positive when swiping right
-     * @param vSteps Vertical scroll units, positive when swiping up
+     * @param right Scroll units towards the right edge of the phone
+     * @param up Scroll units towards the top edge of the phone
      * @return Whether the event must not be handled by anything else
      */
-    private fun handleTouchpadScroll(hSteps: Float, vSteps: Float, eventTime: Long): Boolean {
+    private fun handleTouchpadScroll(right: Float, up: Float, eventTime: Long): Boolean {
+        // Positive when swiping right and up, as seen by the user if the gestures are rotated
+        val rotation = when (sharedPreferences.touchpadRotate) {
+            true -> screenRotation
+            false -> Rotation.ROTATION_0
+        }
+        val (hSteps, vSteps) = when (rotation) {
+            Rotation.ROTATION_0 -> right to up
+            // The left edge of the phone is at the top
+            Rotation.ROTATION_90 -> up to -right
+            Rotation.ROTATION_180 -> -right to -up
+            // The right edge of the phone is at the top
+            Rotation.ROTATION_270 -> -up to right
+        }
+
         val isHorizontal = abs(hSteps) >= abs(vSteps)
 
         val isOtherDirectionActive = touchpadScrollIsHorizontal != isHorizontal &&
