@@ -85,6 +85,7 @@
     <string name="leveler_title">Poziomica</string>
     <string name="leveler_summary">Wskaźnik pokazujący orientację urządzenia</string>
     <string name="gestures_title">Gesty</string>
+    <string name="gestures_buttons_touchpad_title">Przyciski i touchpad</string>
     <string name="single_buttons_title">Pojedyncze przyciski</string>
     <string name="camera_button_action_title">Funkcja przycisku aparatu</string>
     <string name="focus_button_action_title">Funkcja przycisku ostrości</string>

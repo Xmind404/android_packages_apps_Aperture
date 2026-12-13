@@ -85,6 +85,7 @@
     <string name="leveler_title">Wasserwaage</string>
     <string name="leveler_summary">Anzeige für horizontale Ausrichtung des Geräts</string>
     <string name="gestures_title">Gesten</string>
+    <string name="gestures_buttons_touchpad_title">Tasten und Touchpad</string>
     <string name="single_buttons_title">Einzelne Tasten</string>
     <string name="camera_button_action_title">Aktion für Kamerataste</string>
     <string name="focus_button_action_title">Aktion für Fokustaste</string>

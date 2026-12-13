@@ -118,6 +118,7 @@
     <string name="leveler_title">Leveler</string>
     <string name="leveler_summary">Indicator that shows device orientation</string>
     <string name="gestures_title">Gestures</string>
+    <string name="gestures_buttons_touchpad_title">Buttons and touchpad</string>
 
     <!-- Gestures preferences -->
     <string name="single_buttons_title">Single buttons</string>

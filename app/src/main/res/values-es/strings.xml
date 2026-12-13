@@ -85,6 +85,7 @@
     <string name="leveler_title">Nivelador</string>
     <string name="leveler_summary">Indicador que muestra la orientación del dispositivo</string>
     <string name="gestures_title">Gestos</string>
+    <string name="gestures_buttons_touchpad_title">Botones y panel táctil</string>
     <string name="single_buttons_title">Botones individuales</string>
     <string name="camera_button_action_title">Acción del botón de la cámara</string>
     <string name="focus_button_action_title">Acción del botón de enfoque</string>

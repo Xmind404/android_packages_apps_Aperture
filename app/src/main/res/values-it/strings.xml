@@ -85,6 +85,7 @@
     <string name="leveler_title">Livella</string>
     <string name="leveler_summary">Indicatore che mostra l\'inclinazione del dispositivo</string>
     <string name="gestures_title">Gesti</string>
+    <string name="gestures_buttons_touchpad_title">Tasti e touchpad</string>
     <string name="single_buttons_title">Singoli tasti</string>
     <string name="camera_button_action_title">Azione del tasto fotocamera</string>
     <string name="focus_button_action_title">Azione del tasto di messa a fuoco</string>
