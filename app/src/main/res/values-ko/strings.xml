@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">음소거 버튼 동작</string>
     <string name="volume_buttons_title">볼륨 버튼</string>
     <string name="volume_buttons_action_title">볼륨 버튼 동작</string>
-    <string name="volume_buttons_invert_title">볼륨 버튼 반전</string>
-    <string name="volume_buttons_invert_summary">볼륨 위 버튼과 아래 버튼 동작 반전</string>
     <string name="zoom_buttons_title">줌 버튼</string>
     <string name="zoom_buttons_action_title">줌 버튼 동작</string>
     <string name="zoom_buttons_invert_title">줌 버튼 반전</string>

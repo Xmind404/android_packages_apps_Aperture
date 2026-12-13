@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">ミュートボタンの動作</string>
     <string name="volume_buttons_title">音量ボタン</string>
     <string name="volume_buttons_action_title">音量ボタンの動作</string>
-    <string name="volume_buttons_invert_title">音量ボタンを反転</string>
-    <string name="volume_buttons_invert_summary">音量の上下の動作を反転させます</string>
     <string name="zoom_buttons_title">ズームボタン</string>
     <string name="zoom_buttons_action_title">ズームボタンの動作</string>
     <string name="zoom_buttons_invert_title">ズームボタンを反転</string>

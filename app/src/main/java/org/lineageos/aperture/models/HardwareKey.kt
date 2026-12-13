@@ -19,6 +19,8 @@ import org.lineageos.aperture.R
  * @param supportsDefault Whether it makes sense to let Android handle these keycodes (e.g. volume
  *   control for [HardwareKey.VOLUME])
  * @param defaultAction The default [GestureAction] if the user didn't specify any
+ * @param invertPreferenceTitleStringResId The title of the preference that swaps the two keycodes,
+ *   null to not offer it
  */
 enum class HardwareKey(
     val firstKeycode: Int,
@@ -63,8 +65,6 @@ enum class HardwareKey(
         GestureAction.SHUTTER,
         R.string.volume_buttons_action_title,
         R.string.volume_buttons_title,
-        R.string.volume_buttons_invert_title,
-        R.string.volume_buttons_invert_summary,
     ),
     ZOOM(
         KeyEvent.KEYCODE_ZOOM_IN,
@@ -87,13 +87,11 @@ enum class HardwareKey(
     );
 
     val isTwoWayKey = secondKeycode != null
+    val supportsInvert = isTwoWayKey && invertPreferenceTitleStringResId != null
 
     init {
-        require(
-            !isTwoWayKey || (preferenceCategoryTitleStringResId != null
-                    && invertPreferenceTitleStringResId != null
-                    && invertPreferenceSummaryStringResId != null)
-        )
+        require(!isTwoWayKey || preferenceCategoryTitleStringResId != null)
+        require(!supportsInvert || invertPreferenceSummaryStringResId != null)
     }
 
     companion object {

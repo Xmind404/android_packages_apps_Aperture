@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Balbhaigh gníomh an chnaipe</string>
     <string name="volume_buttons_title">Cnaipí toirte</string>
     <string name="volume_buttons_action_title">Gníomh cnaipí toirte</string>
-    <string name="volume_buttons_invert_title">Inbhéartaigh cnaipí toirte</string>
-    <string name="volume_buttons_invert_summary">Inbhéartaigh toirt suas agus síos iompar</string>
     <string name="zoom_buttons_title">Cnaipí súmáil</string>
     <string name="zoom_buttons_action_title">Gníomh cnaipí súmáil</string>
     <string name="zoom_buttons_invert_title">Inbhéartaigh cnaipí súmáil</string>

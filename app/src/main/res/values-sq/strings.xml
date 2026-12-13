@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Veprimi i butonit të heshtjes</string>
     <string name="volume_buttons_title">Butonat e volumit</string>
     <string name="volume_buttons_action_title">Veprimi i butonave të volumit</string>
-    <string name="volume_buttons_invert_title">Përmbys butonat e volumit</string>
-    <string name="volume_buttons_invert_summary">Përmbys sjelljen e volumit lart e poshtë</string>
     <string name="zoom_buttons_title">Zmadhimi i butonave</string>
     <string name="zoom_buttons_action_title">Veprimi i zmadhimit të butonave</string>
     <string name="zoom_buttons_invert_title">Përmbys butonat e zmadhimit</string>

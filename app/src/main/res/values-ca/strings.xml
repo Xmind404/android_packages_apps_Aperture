@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Acció del botó de silenci</string>
     <string name="volume_buttons_title">Botons de volum</string>
     <string name="volume_buttons_action_title">Acció dels botons de volum</string>
-    <string name="volume_buttons_invert_title">Inverteix els botons de volum</string>
-    <string name="volume_buttons_invert_summary">Inverteix el comportament d\'apujar i abaixar el volum</string>
     <string name="zoom_buttons_title">Botons de zoom</string>
     <string name="zoom_buttons_action_title">Acció dels botons de zoom</string>
     <string name="zoom_buttons_invert_title">Inverteix els botons de zoom</string>

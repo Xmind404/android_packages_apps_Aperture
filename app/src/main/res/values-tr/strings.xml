@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Ses kısma düğmesi eylemi</string>
     <string name="volume_buttons_title">Ses düğmeleri</string>
     <string name="volume_buttons_action_title">Ses tuşu eylemleri</string>
-    <string name="volume_buttons_invert_title">Ses düğmelerini ters çevir</string>
-    <string name="volume_buttons_invert_summary">Ses açma ve kapama düğmelerinin işlevlerini ters çevir</string>
     <string name="zoom_buttons_title">Yaklaştırma düğmeleri</string>
     <string name="zoom_buttons_action_title">Yaklaştırma düğmeleri eylemleri</string>
     <string name="zoom_buttons_invert_title">Yaklaştırma düğmelerini ters çevir</string>

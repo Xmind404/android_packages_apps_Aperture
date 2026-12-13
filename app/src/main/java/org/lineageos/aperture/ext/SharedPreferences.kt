@@ -509,7 +509,7 @@ internal fun SharedPreferences.getHardwareKeyAction(
 
 internal fun SharedPreferences.getHardwareKeyInvert(
     hardwareKey: HardwareKey
-) = hardwareKey.isTwoWayKey && getBoolean(
+) = hardwareKey.supportsInvert && getBoolean(
     "${hardwareKey.sharedPreferencesKeyPrefix}_invert", false
 )
 

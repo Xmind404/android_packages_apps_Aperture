@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">פעולת לחצן ההשתקה</string>
     <string name="volume_buttons_title">לחצני עוצמת שמע</string>
     <string name="volume_buttons_action_title">פעולת לחצני עוצמת השמע</string>
-    <string name="volume_buttons_invert_title">היפוך לחצני עוצמת שמע</string>
-    <string name="volume_buttons_invert_summary">היפוך התנהגות לחצני הגברת והנמכת השמע</string>
     <string name="zoom_buttons_title">לחצני זום</string>
     <string name="zoom_buttons_action_title">פעולת לחצני הזום</string>
     <string name="zoom_buttons_invert_title">היפוך פעולת לחצני הזום</string>

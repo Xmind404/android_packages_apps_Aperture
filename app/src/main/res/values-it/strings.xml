@@ -98,8 +98,6 @@
     <string name="touchpad_action_exposure">Luminosità</string>
     <string name="volume_buttons_title">Tasti volume</string>
     <string name="volume_buttons_action_title">Azione pulsanti volume</string>
-    <string name="volume_buttons_invert_title">Inverti i tasti volume</string>
-    <string name="volume_buttons_invert_summary">Inverti il comportamento dei tasti volume</string>
     <string name="zoom_buttons_title">Tasti di zoom</string>
     <string name="zoom_buttons_action_title">Azione dei tasti di zoom</string>
     <string name="zoom_buttons_invert_title">Inverti i tasti di zoom</string>

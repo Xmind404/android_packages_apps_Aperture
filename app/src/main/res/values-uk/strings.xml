@@ -87,8 +87,6 @@
     <string name="mute_button_action_title">Дія кнопки вимкнення звуку</string>
     <string name="volume_buttons_title">Кнопки регулювання гучності</string>
     <string name="volume_buttons_action_title">Дія кнопок регулювання гучності</string>
-    <string name="volume_buttons_invert_title">Інвертувати кнопки гучності</string>
-    <string name="volume_buttons_invert_summary">Інвертувати гучність вгору і вниз</string>
     <string name="zoom_buttons_title">Кнопки масштабування</string>
     <string name="zoom_buttons_action_title">Дія кнопок масштабування</string>
     <string name="zoom_buttons_invert_title">Інвертувати кнопки масштабування</string>

@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">ஒலிநிறுத்தப் பொத்தான் செயல்</string>
     <string name="volume_buttons_title">ஒலியளவுப் பொத்தான்கள்</string>
     <string name="volume_buttons_action_title">ஒலியளவுப் பொத்தான்கள் செயல்</string>
-    <string name="volume_buttons_invert_title">ஒலியளவுப் பொத்தான்களைத் தலைகீழாக்குக</string>
-    <string name="volume_buttons_invert_summary">ஒலியளவை உயர்த்தும், இறக்கும் நடத்தையைத் தலைகீழாக்குக</string>
     <string name="zoom_buttons_title">பெரிதாக்குப் பொத்தான்கள்</string>
     <string name="zoom_buttons_action_title">பெரிதாக்குப் பொத்தான்கள் செயல்</string>
     <string name="zoom_buttons_invert_title">பெரிதாக்குப் பொத்தான்களைத் தலைகீழாக்குக</string>

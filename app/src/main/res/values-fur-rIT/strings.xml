@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Azion dal boton par cidinâ</string>
     <string name="volume_buttons_title">Botons dal volum</string>
     <string name="volume_buttons_action_title">Azion botons volum</string>
-    <string name="volume_buttons_invert_title">Invertìs botons dal volum</string>
-    <string name="volume_buttons_invert_summary">Invertìs compuartament di volum sù e jù</string>
     <string name="zoom_buttons_title">Botons dal zoom</string>
     <string name="zoom_buttons_action_title">Azion dai botons dal zoom</string>
     <string name="zoom_buttons_invert_title">Invertìs botons dal zoom</string>

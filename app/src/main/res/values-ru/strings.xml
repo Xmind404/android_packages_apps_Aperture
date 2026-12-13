@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Действие при отключении громкости</string>
     <string name="volume_buttons_title">Кнопки громкости</string>
     <string name="volume_buttons_action_title">Действие кнопок громкости</string>
-    <string name="volume_buttons_invert_title">Инвертировать кнопки громкости</string>
-    <string name="volume_buttons_invert_summary">Инвертировать управление кнопками громкости</string>
     <string name="zoom_buttons_title">Кнопки масштабирования</string>
     <string name="zoom_buttons_action_title">Действие кнопок масштабирования</string>
     <string name="zoom_buttons_invert_title">Инвертировать кнопки масштабирования</string>

@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">کرداری دوگمەی بێدەنگکردن</string>
     <string name="volume_buttons_title">دوگمەکانی دەنگ</string>
     <string name="volume_buttons_action_title">کرداری دوگمەکانی دەنگ</string>
-    <string name="volume_buttons_invert_title">پێچەوانەکردنەوەی دوگمەکانی دەنگ</string>
-    <string name="volume_buttons_invert_summary">پێچەوانەکردنەوەی کاری بەرزکردن و نزمکردنی دەنگ</string>
     <string name="zoom_buttons_title">دوگمەکانی زووم</string>
     <string name="zoom_buttons_action_title">کرداری دوگمەکانی زووم</string>
     <string name="zoom_buttons_invert_title">پێچەوانەکردنەوەی دوگمەکانی زووم</string>

@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">靜音鍵操作</string>
     <string name="volume_buttons_title">音量鍵</string>
     <string name="volume_buttons_action_title">音量按鈕動作</string>
-    <string name="volume_buttons_invert_title">音量鍵反轉</string>
-    <string name="volume_buttons_invert_summary">反轉增加和減低音量鍵機制</string>
     <string name="zoom_buttons_title">相機縮放鍵</string>
     <string name="zoom_buttons_action_title">相機縮放鍵操作</string>
     <string name="zoom_buttons_invert_title">相機縮放鍵反轉</string>

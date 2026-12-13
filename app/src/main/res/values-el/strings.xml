@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Ενέργεια πλήκτρου σίγασης</string>
     <string name="volume_buttons_title">Πλήκτρα έντασης ήχου</string>
     <string name="volume_buttons_action_title">Ενέργεια πλήκτρων έντασης</string>
-    <string name="volume_buttons_invert_title">Αντιστροφή πλήκτρων έντασης</string>
-    <string name="volume_buttons_invert_summary">Αντιστροφή της συμπεριφοράς αύξησης και μείωσης έντασης</string>
     <string name="zoom_buttons_title">Πλήκτρα μεγέθυνσης</string>
     <string name="zoom_buttons_action_title">Ενέργεια πλήκτρων μεγέθυνσης</string>
     <string name="zoom_buttons_invert_title">Αντιστροφή πλήκτρων μεγέθυνσης</string>

@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Mute button action</string>
     <string name="volume_buttons_title">Volume buttons</string>
     <string name="volume_buttons_action_title">Volume buttons action</string>
-    <string name="volume_buttons_invert_title">Invert volume buttons</string>
-    <string name="volume_buttons_invert_summary">Invert volume up and down behaviour</string>
     <string name="zoom_buttons_title">Zoom buttons</string>
     <string name="zoom_buttons_action_title">Zoom buttons action</string>
     <string name="zoom_buttons_invert_title">Invert zoom buttons</string>

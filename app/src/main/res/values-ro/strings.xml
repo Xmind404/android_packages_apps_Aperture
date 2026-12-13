@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Acțiune buton silențios</string>
     <string name="volume_buttons_title">Butoane de volum</string>
     <string name="volume_buttons_action_title">Acțiune butoane volum</string>
-    <string name="volume_buttons_invert_title">Inversează butoanele de volum</string>
-    <string name="volume_buttons_invert_summary">Inversează comportamentul pentru volumul în sus și în jos</string>
     <string name="zoom_buttons_title">Butoane zoom</string>
     <string name="zoom_buttons_action_title">Acțiune butoane zoom</string>
     <string name="zoom_buttons_invert_title">Inversează butoanele de zoom</string>

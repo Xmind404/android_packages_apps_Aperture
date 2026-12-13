@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Hành động nút tắt tiếng</string>
     <string name="volume_buttons_title">Nút âm lượng</string>
     <string name="volume_buttons_action_title">Hành động nút âm lượng</string>
-    <string name="volume_buttons_invert_title">Đảo ngược nút âm lượng</string>
-    <string name="volume_buttons_invert_summary">Đảo ngược hành vi tăng và giảm âm lượng</string>
     <string name="zoom_buttons_title">Nút phóng to</string>
     <string name="zoom_buttons_action_title">Hành động nút thu phóng</string>
     <string name="zoom_buttons_invert_title">Đảo ngược nút thu phóng</string>

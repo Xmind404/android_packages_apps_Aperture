@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Atzione de su butone de silèntziu</string>
     <string name="volume_buttons_title">Butones de volùmene</string>
     <string name="volume_buttons_action_title">Atzione de is butones de su volume</string>
-    <string name="volume_buttons_invert_title">Fùrria is butones de volùmene</string>
-    <string name="volume_buttons_invert_summary">Fùrria su cumportamentu de is butones de artziare e abbassare su volùmene</string>
     <string name="zoom_buttons_title">Butones de ingrandimentu</string>
     <string name="zoom_buttons_action_title">Atzione de su butone de ingrandimentu</string>
     <string name="zoom_buttons_invert_title">Fùrria is butones de ingrandimentu</string>

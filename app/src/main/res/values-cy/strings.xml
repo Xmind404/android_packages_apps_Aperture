@@ -87,8 +87,6 @@
     <string name="mute_button_action_title">Gweithred botwm distewi</string>
     <string name="volume_buttons_title">Botymau lefel sain</string>
     <string name="volume_buttons_action_title">Gweithred botymau sain</string>
-    <string name="volume_buttons_invert_title">Gwrthdroi botymau sain</string>
-    <string name="volume_buttons_invert_summary">Gwrthdroi ymddygiad botymau sain i fyny ac i lawr</string>
     <string name="zoom_buttons_title">Botymau chwyddo</string>
     <string name="zoom_buttons_action_title">Gweithred botymau chwyddo</string>
     <string name="zoom_buttons_invert_title">Gwrthdroi botymau chwyddo</string>

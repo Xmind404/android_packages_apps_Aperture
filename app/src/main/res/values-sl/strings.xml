@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Dejanje gumba za utišanje</string>
     <string name="volume_buttons_title">Gumba za glasnost</string>
     <string name="volume_buttons_action_title">Dejanje gumbov za glasnost</string>
-    <string name="volume_buttons_invert_title">Obrni gumba za glasnost</string>
-    <string name="volume_buttons_invert_summary">Obrni obnašanje gumbov za glasnost gor in dol</string>
     <string name="zoom_buttons_title">Gumba za povečavo</string>
     <string name="zoom_buttons_action_title">Dejanje gumbov za povečavo</string>
     <string name="zoom_buttons_invert_title">Obrni gumba za povečavo</string>

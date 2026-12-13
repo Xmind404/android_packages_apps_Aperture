@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">A némítás-gomb művelete</string>
     <string name="volume_buttons_title">Hangerőgombok</string>
     <string name="volume_buttons_action_title">Hengerőgomb-műveletek</string>
-    <string name="volume_buttons_invert_title">Fordított hangerőgombok</string>
-    <string name="volume_buttons_invert_summary">Megcseréli a fel és le viselkedését</string>
     <string name="zoom_buttons_title">Zoom-gombok</string>
     <string name="zoom_buttons_action_title">A zoom-gombok művelete</string>
     <string name="zoom_buttons_invert_title">Fordított zoom-gombok</string>

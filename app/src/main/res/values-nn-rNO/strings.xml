@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Handling for dempeknappen</string>
     <string name="volume_buttons_title">Volumknappar</string>
     <string name="volume_buttons_action_title">Handling for volumknappane</string>
-    <string name="volume_buttons_invert_title">Snu om på volumknappane</string>
-    <string name="volume_buttons_invert_summary">Snu om på volum opp og ned</string>
     <string name="zoom_buttons_title">Zoomknappar</string>
     <string name="zoom_buttons_action_title">Handling for zoomknappane</string>
     <string name="zoom_buttons_invert_title">Snu om på zoomknappane</string>

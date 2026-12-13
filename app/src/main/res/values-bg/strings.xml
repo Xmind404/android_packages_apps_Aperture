@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Действие на бутон за Без звук</string>
     <string name="volume_buttons_title">Бутони за регулиране на звука</string>
     <string name="volume_buttons_action_title">Действие на бутони за звук</string>
-    <string name="volume_buttons_invert_title">Бутони за инвертиране силата на звука</string>
-    <string name="volume_buttons_invert_summary">Действие бутони за инвертиране звука</string>
     <string name="zoom_buttons_title">Бутони за мащабиране</string>
     <string name="zoom_buttons_action_title">Действие бутони за мащабиране</string>
     <string name="zoom_buttons_invert_title">Бутони за обръщане посоката на мащабиране</string>

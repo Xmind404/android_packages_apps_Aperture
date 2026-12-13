@@ -280,14 +280,6 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
                 if (!hardwareKey.isTwoWayKey) {
                     singleButtonsPreferenceCategory?.addPreference(actionPreference)
                 } else {
-                    val invertPreference = SwitchPreference(context, null).apply {
-                        key = hardwareKey.invertSharedPreferenceKey
-                        setTitle(hardwareKey.invertPreferenceTitleStringResId!!)
-                        setSummary(hardwareKey.invertPreferenceSummaryStringResId!!)
-                        setDefaultValue(false)
-                        isIconSpaceReserved = false
-                    }
-
                     val keyCategory = PreferenceCategory(context, null).apply {
                         key = hardwareKey.sharedPreferencesKeyPrefix
                         setTitle(hardwareKey.preferenceCategoryTitleStringResId!!)
@@ -297,27 +289,38 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
                     preferenceScreen.addPreference(keyCategory)
 
                     keyCategory.addPreference(actionPreference)
-                    keyCategory.addPreference(invertPreference)
 
-                    actionPreference.setOnPreferenceChangeListener { _, newValue ->
-                        val value = newValue as String
-                        val gestureAction = stringToGestureAction(value) ?: run {
-                            Log.wtf(LOG_TAG, "Got invalid gesture action $value")
-                            null
+                    if (hardwareKey.supportsInvert) {
+                        val invertPreference = SwitchPreference(context, null).apply {
+                            key = hardwareKey.invertSharedPreferenceKey
+                            setTitle(hardwareKey.invertPreferenceTitleStringResId!!)
+                            setSummary(hardwareKey.invertPreferenceSummaryStringResId!!)
+                            setDefaultValue(false)
+                            isIconSpaceReserved = false
                         }
 
-                        val enableInvert = gestureAction?.isTwoWayAction ?: true
+                        keyCategory.addPreference(invertPreference)
 
-                        invertPreference.isEnabled = enableInvert
-                        if (!enableInvert) {
-                            invertPreference.isChecked = false
+                        actionPreference.setOnPreferenceChangeListener { _, newValue ->
+                            val value = newValue as String
+                            val gestureAction = stringToGestureAction(value) ?: run {
+                                Log.wtf(LOG_TAG, "Got invalid gesture action $value")
+                                null
+                            }
+
+                            val enableInvert = gestureAction?.isTwoWayAction ?: true
+
+                            invertPreference.isEnabled = enableInvert
+                            if (!enableInvert) {
+                                invertPreference.isChecked = false
+                            }
+
+                            true
                         }
-
-                        true
+                        actionPreference.onPreferenceChangeListener!!.onPreferenceChange(
+                            actionPreference, actionPreference.value
+                        )
                     }
-                    actionPreference.onPreferenceChangeListener!!.onPreferenceChange(
-                        actionPreference, actionPreference.value
-                    )
                 }
             }
 

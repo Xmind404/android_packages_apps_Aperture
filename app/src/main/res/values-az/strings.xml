@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Səsi kəs düymə fəaliyyəti</string>
     <string name="volume_buttons_title">Səs düymələri</string>
     <string name="volume_buttons_action_title">Səs düymələri əməliyyatı</string>
-    <string name="volume_buttons_invert_title">Səs düymələrini tərsinə çevir</string>
-    <string name="volume_buttons_invert_summary">Səs artırma və azaltma davranışlarını bir-biri ilə əvəz et</string>
     <string name="zoom_buttons_title">Yaxınlaşdırma düymələri</string>
     <string name="zoom_buttons_action_title">Yaxınlaşdırma düymələri fəaliyyəti</string>
     <string name="zoom_buttons_invert_title">Yaxınlaşdırma düymələrini tərsinə çevir</string>

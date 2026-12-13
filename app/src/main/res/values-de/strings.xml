@@ -98,8 +98,6 @@
     <string name="touchpad_action_exposure">Helligkeit</string>
     <string name="volume_buttons_title">Lautstärketasten</string>
     <string name="volume_buttons_action_title">Aktion für Lautstärketasten</string>
-    <string name="volume_buttons_invert_title">Lautstärketasten umkehren</string>
-    <string name="volume_buttons_invert_summary">Funktion der Lauter- und Leisertaste tauschen</string>
     <string name="zoom_buttons_title">Zoomtasten</string>
     <string name="zoom_buttons_action_title">Aktion für Zoomtasten</string>
     <string name="zoom_buttons_invert_title">Zoomtasten umkehren</string>

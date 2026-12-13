@@ -88,8 +88,6 @@
     <string name="mute_button_action_title">Função do botão de silenciar</string>
     <string name="volume_buttons_title">Botões de volume</string>
     <string name="volume_buttons_action_title">Função dos botões de volume</string>
-    <string name="volume_buttons_invert_title">Inverter botões de volume</string>
-    <string name="volume_buttons_invert_summary">Inverter o comportamento dos botões de volume para baixo ou para cima</string>
     <string name="zoom_buttons_title">Botões de ampliação</string>
     <string name="zoom_buttons_action_title">Função dos botões de ampliação</string>
     <string name="zoom_buttons_invert_title">Inverter botões de ampliação</string>

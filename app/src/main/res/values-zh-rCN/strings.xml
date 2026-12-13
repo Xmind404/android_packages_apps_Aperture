@@ -89,8 +89,6 @@
     <string name="mute_button_action_title">静音按钮操作</string>
     <string name="volume_buttons_title">音量键</string>
     <string name="volume_buttons_action_title">音量键的作用</string>
-    <string name="volume_buttons_invert_title">反转音量键</string>
-    <string name="volume_buttons_invert_summary">反转音量大小操作</string>
     <string name="zoom_buttons_title">缩放按钮</string>
     <string name="zoom_buttons_action_title">缩放按钮动作</string>
     <string name="zoom_buttons_invert_title">反转缩放按钮</string>
